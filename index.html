@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#021f12">
+<title>La Boucle des Copains — Défi 12 h · 15 mai 2027</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="La Boucle des Copains : un défi backyard de 12 heures à Saint-Georges-d’Espéranche (Isère), le samedi 15 mai 2027. Une boucle. Chaque heure. Jusqu’au bout.">
+<meta property="og:title" content="La Boucle des Copains — Une boucle. Chaque heure. Jusqu’au bout.">
+<meta property="og:description" content="Saint-Georges-d’Espéranche · samedi 15 mai 2027 · 8 h – 20 h. Défi 12 h, inscriptions à venir.">
+<link rel="canonical" href="https://laboucledescopains.fr/">
+<meta property="og:url" content="https://laboucledescopains.fr/">
+<meta property="og:site_name" content="La Boucle des Copains">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://laboucledescopains.fr/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Boucle des Copains, défi 12 h à Saint-Georges-d’Espéranche, samedi 15 mai 2027">
+<meta name="twitter:image" content="https://laboucledescopains.fr/social-preview.jpg">
+<link rel="icon" href="logo-180.png">
+<link rel="apple-touch-icon" href="logo-180.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="La Boucle">
+<link rel="stylesheet" href="fonts/style-fonts.css">
+<link rel="stylesheet" href="premium.css">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<!-- Film d'ouverture -->
+<div id="film" aria-hidden="true" role="dialog" aria-label="Film d’ouverture">
+  <div class="film-media"><video id="filmVideo" playsinline preload="auto" poster="impact-landscape.jpg" src="film.mp4"></video></div>
+  <div class="film-fx" aria-hidden="true"></div>
+  <div class="film-bars" aria-hidden="true"><i class="bt"></i><i class="bb"></i></div>
+  <div class="film-ui">
+    <div class="film-brandmark"><img class="film-logo" src="logo-180.png" alt="La Boucle des Copains" width="76" height="76"></div>
+    <div class="film-ctrls">
+      <button id="filmSound" class="film-btn film-sound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wav" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg><span>Couper le son</span></button>
+      <button id="filmSkip" class="film-btn film-skip" type="button"><span>PASSER LE FILM</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="film-bottom"><span class="tag">UNE BOUCLE. CHAQUE HEURE. JUSQU’AU BOUT.</span><small>Images d’illustration · Tường Chopper &amp; Alin Serban / Pexels</small></div>
+    <div class="film-progress"><span id="filmProgress"></span></div>
+  </div>
+  <div class="film-copy" id="filmLines" aria-live="off"></div>
+  <button id="filmTap" class="film-tap" type="button" hidden><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span><span>Touchez pour activer le son</span></button>
+</div>
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header id="top">
+  <a class="brand" href="#accueil" aria-label="La Boucle des Copains, accueil"><img src="logo-180.png" alt="" width="44" height="44"><span>La Boucle<br>des Copains</span></a>
+  <nav aria-label="Navigation principale">
+    <div class="dd"><a class="dd-top" href="#defi">La course<svg class="dd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a><div class="dd-menu"><a href="#format"><b>Le format</b><small>Une heure, une boucle, une règle</small></a><a href="#parcours"><b>Le parcours</b><small>Carte satellite, relief, GPX</small></a><a href="#reglement"><b>Le règlement</b><small>Les 11 articles, en clair</small></a><a href="#simulateur"><b>Simulateur</b><small>Combien de boucles tiendrais-tu ?</small></a></div></div><div class="dd"><a class="dd-top" href="#programme">Programme<svg class="dd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a><div class="dd-menu"><a href="#programme"><b>La journée</b><small>Les horaires du 14 et du 15 mai</small></a><a href="#epreuves"><b>Les épreuves</b><small>Défi 12 h, 10 km, rando, jeunes</small></a><a href="#infos"><b>Infos pratiques</b><small>Lieu, accès, calendrier</small></a><a href="#meteo"><b>Météo</b><small>Les 7 prochains jours au village</small></a><a href="#coulisses"><b>Coulisses</b><small>Le journal de l’organisation</small></a></div></div><div class="dd"><a class="dd-top" href="#inscriptions">Inscriptions<svg class="dd-ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></a><div class="dd-menu"><a href="#inscriptions"><b>Tarifs et alerte</b><small>40 / 45 / 50 €, sois prévenu</small></a><a href="#pack"><b>Le pack coureur</b><small>T-shirt et médaille en 3D</small></a><a href="#mur"><b>Le mur des coureurs</b><small>Ils seront sur la ligne</small></a><a href="#binome"><b>Trouve ton binôme</b><small>Un partenaire d’entraînement</small></a></div></div><a href="#benevoles">Bénévoles</a><a href="#partenaires">Partenaires</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-orange btn-sm head-cta" href="#inscriptions">Inscriptions à venir</a>
+  <button id="menuBtn" class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+</header>
+<nav id="mobileNav" aria-label="Menu mobile" hidden>
+  <a href="#accueil"><b>Accueil</b></a>
+  <div class="mn-g"><a href="#defi"><b>La course</b></a><div class="mn-sub"><a href="#format">Le format</a><a href="#parcours">Le parcours</a><a href="#reglement">Le règlement</a><a href="#simulateur">Simulateur</a></div></div>
+  <div class="mn-g"><a href="#programme"><b>Programme</b></a><div class="mn-sub"><a href="#programme">La journée</a><a href="#epreuves">Les épreuves</a><a href="#infos">Infos pratiques</a><a href="#meteo">Météo</a><a href="#coulisses">Coulisses</a></div></div>
+  <div class="mn-g"><a href="#inscriptions"><b>Inscriptions</b></a><div class="mn-sub"><a href="#inscriptions">Tarifs et alerte</a><a href="#pack">Le pack coureur</a><a href="#mur">Le mur des coureurs</a><a href="#binome">Trouve ton binôme</a></div></div>
+  <a href="#benevoles"><b>Bénévoles</b></a>
+  <a href="#partenaires"><b>Partenaires</b></a>
+  <a href="#faq"><b>FAQ</b></a>
+</nav>
+<div id="progress" aria-hidden="true"></div>
+
+<main id="contenu" tabindex="-1">
+<div class="page" data-page="accueil" data-title="Accueil">
+<!-- Récit 3D piloté par le défilement -->
+<section id="accueil" class="story" aria-label="La Boucle des Copains">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"></div>
+    <canvas id="world" aria-label="Paysage 3D : le tracé officiel de la boucle, le village et les coureurs. Paysage et village illustratifs."></canvas>
+    <img class="world-fallback" src="intro-landscape.jpg" alt="" hidden>
+    <div class="stage-shade" aria-hidden="true"></div>
+
+    <div class="chapter hero is-on" data-ch="0">
+      <p class="kicker"><i></i>Saint-Georges-d’Espéranche · Isère · 38790</p>
+      <h1 class="title"><span class="l">La Boucle</span><span class="l">des <em>Copains</em></span></h1>
+      <p class="tagline">Une boucle. Chaque heure. Jusqu’au bout.</p>
+      <div class="hero-meta">
+        <div class="when"><strong>Samedi 15 mai 2027</strong><span>8 h – 20 h · Défi 12 h · Première édition</span></div>
+        <div class="flap" id="countdown" role="timer" aria-label="Compte à rebours avant le départ">
+          <div class="unit"><div class="digits" data-u="d"></div><span>jours</span></div>
+          <div class="unit"><div class="digits" data-u="h"></div><span>heures</span></div>
+          <div class="unit"><div class="digits" data-u="m"></div><span>min</span></div>
+          <div class="unit"><div class="digits" data-u="s"></div><span>sec</span></div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="#simulateur">Combien de boucles tiendrais-tu ?</a>
+        <button id="replayFilm" class="btn btn-ghost" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Revoir le film</button>
+      </div>
+      <p class="fine">Sous réserve des autorisations nécessaires.</p>
+    </div>
+
+    <div class="chapter side" data-ch="1">
+      <p class="num">Chapitre 1</p>
+      <h2>Un départ.<br><em>Chaque heure.</em></h2>
+      <p>À 8 h, tout le monde part ensemble de la place du village. Puis un nouveau départ toutes les heures, jusqu’au dernier à 19 h.</p>
+    </div>
+    <div class="chapter side right" data-ch="2">
+      <p class="num">Chapitre 2</p>
+      <h2>≈ 6 km.<br><em>≈ 130 m D+.</em></h2>
+      <p>Une boucle à finir en moins d’une heure. Le temps que tu gagnes devient ta pause avant de repartir.</p>
+    </div>
+    <div class="chapter side" data-ch="3">
+      <p class="num">Chapitre 3</p>
+      <h2>150 coureurs.<br><em>Un village.</em></h2>
+      <p>Hors délai ou absent au départ suivant, ton aventure s’arrête. Jusqu’où iras-tu ?</p>
+    </div>
+
+    <div class="stage-hud" aria-hidden="true">
+      <span class="sim-clock"><i></i>Heure simulée <b id="simHour">08:00</b></span>
+      <span>Tracé officiel · paysage illustratif</span>
+    </div>
+    <button class="scroll-hint" type="button" aria-label="Faire défiler vers le bas"><span class="sh-txt">Fais défiler</span><span class="sh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+  </div>
+</section>
+
+
+<section id="portail" class="band portal">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Choisis ta porte d’entrée</p>
+      <h2 class="h2">L’essentiel,<br><em>en un coup d’œil.</em></h2>
+    </div>
+    <div class="doors">
+      <a class="door d-defi reveal" href="#defi"><span class="d-k">Le défi</span><strong>Combien de boucles tiendrais-tu ?</strong><span class="d-live" data-live="defi">Simulateur, ta course heure par heure, carte à partager</span><i aria-hidden="true">→</i></a>
+      <a class="door d-car reveal" href="#parcours"><span class="d-k">Le parcours</span><strong>La boucle vue du ciel</strong><span class="d-live">Vue satellite, relief et survol, GPX à emporter</span><i aria-hidden="true">→</i></a>
+      <a class="door d-par reveal" href="#programme"><span class="d-k">Programme</span><strong>Toute la journée du 15 mai</strong><span class="d-live">Défi 12 h, et selon l’organisation : 10 km, rando, boucle des jeunes</span><i aria-hidden="true">→</i></a>
+      <a class="door d-ins reveal" href="#inscriptions"><span class="d-k">Inscriptions</span><strong>150 dossards</strong><span class="d-live" data-live="ins">Sois prévenu de l’ouverture</span><i aria-hidden="true">→</i></a>
+      <a class="door d-ben reveal" href="#benevoles"><span class="d-k">Bénévoles</span><strong>Le village a besoin de toi</strong><span class="d-live">Un coup de main, même une heure</span><i aria-hidden="true">→</i></a>
+      <a class="door d-pat reveal" href="#partenaires"><span class="d-k">Partenaires</span><strong>Votre logo sur la boucle</strong><span class="d-live">Un partenariat taillé pour vous</span><i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</section>
+<!-- L'esprit -->
+<section id="esprit" class="band spirit">
+  <video class="spirit-video" muted loop playsinline preload="none" data-src="ambiance.mp4" poster="impact-landscape.jpg" aria-hidden="true"></video>
+  <div class="spirit-shade" aria-hidden="true"></div>
+  <div class="wrap two">
+    <div class="infinity-wrap"><canvas id="infinity" aria-label="Symbole infini en 3D, aux couleurs de La Boucle des Copains"></canvas></div>
+    <div class="reveal">
+      <p class="kicker">L’esprit</p>
+      <h2 class="h2">Bien plus qu’une course.<br><em>Un village. Des copains.</em></h2>
+      <p class="lead">Convivial, accessible, solidaire. Chacun vient pour son défi personnel, et tout le monde se retrouve au village entre deux boucles.</p>
+      <p>Un projet du Coin des Copains, association en cours de constitution à Saint-Georges-d’Espéranche.</p>
+      <a class="btn btn-ghost light" href="#benevoles">Rejoindre les bénévoles</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="communaute" class="band social">
+  <div class="wrap">
+    <img class="plate big" src="logo-512.webp" alt="La Boucle des Copains" width="160" height="160" loading="lazy">
+    <h2 class="h2">Rendez-vous sur<br><em>la ligne de départ.</em></h2>
+    <div class="row center wrapbtn">
+      <a class="btn btn-orange" href="https://www.instagram.com/laboucledescopains/" target="_blank" rel="noopener noreferrer">Instagram · @laboucledescopains</a>
+      <a class="btn btn-ghost light" href="https://www.facebook.com/share/19ZbFUZ5Uy/" target="_blank" rel="noopener noreferrer">Facebook · La Boucle des Copains</a>
+    </div>
+    <p class="mail"><button type="button" class="mail-btn" data-kind="question">laboucledescopains@hotmail.com</button></p>
+  </div>
+</section>
+
+<a class="next-page" href="#defi"><span>Étape suivante</span><strong>La course</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="defi" data-title="La course">
+
+<!-- Le format -->
+<section id="format" class="band format">
+  <div class="wrap two">
+    <div class="reveal">
+      <p class="kicker dark">Le défi</p>
+      <h2 class="h2">Douze départs.<br><em>Une seule règle.</em></h2>
+      <p class="lead">Un défi inspiré de la backyard : environ 6 km à boucler avant le départ suivant. Pas besoin de viser les 12 boucles pour vivre l’aventure.</p>
+      <ol class="rules">
+        <li><b>Une heure, une boucle.</b> Reviens avant le départ suivant. Tous les coureurs encore en course repartent ensemble.</li>
+        <li><b>Souffle, retrouve les copains.</b> Le temps gagné sur la boucle devient ta pause.</li>
+        <li><b>La même ligne, un nouveau défi.</b> Hors délai ou absent au départ suivant, l’aventure s’arrête.</li>
+      </ol>
+      <p class="fine">Chaque boucle est chronométrée : à nombre de boucles égal, le plus petit temps cumulé l’emporte.</p>
+    </div>
+    <div class="dial-wrap reveal">
+      <svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Cadran des 12 départs, de 8 h à 19 h, fin à 20 h"></svg>
+      <div class="dial-center"><strong id="dialHour">8 h</strong><span id="dialLabel">1er départ</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Parcours 3D -->
+<section id="parcours" class="band course">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Le parcours</p>
+      <h2 class="h2">Prends les commandes<br><em>de la boucle.</em></h2>
+      <p class="lead">Le vrai tracé, chemin par chemin, en vue satellite et en relief. Survole la boucle au ras du sol, glisse le long du profil, puis emporte le GPX dans ta montre pour aller la reconnaître.</p>
+    </div>
+    <div class="satmap bigmap reveal" id="carte-satellite">
+      <div class="sm-wrap">
+        <div id="satMap" class="sm-map" role="region" aria-label="Carte du parcours en vue satellite, avec le relief et le tracé officiel"></div>
+        <div class="ex-badge sm-badge"><strong>≈ 6 km</strong><span>≈ 130 m D+ · 1 départ par heure</span></div>
+        <div class="sm-tools sm-layers" role="group" aria-label="Fond de carte"><button type="button" class="on" data-layer="sat" aria-pressed="true">Satellite</button><button type="button" data-layer="plan" aria-pressed="false">Plan IGN</button></div>
+        <span class="sm-pos" id="smPos">km 0,0</span>
+        <button type="button" class="sm-touch" id="smTouch" hidden>Toucher pour explorer la carte</button>
+        <div class="sm-off" id="smNote" hidden><b>Images satellite visibles sur le site en ligne.</b><span>L’aperçu Claude bloque les images externes : le tracé, les kilomètres et le survol restent exacts.</span></div>
+        <div class="sm-actions"><button type="button" class="btn btn-orange sm" id="smFollow" aria-pressed="false">Survoler la boucle</button><button type="button" class="btn btn-ghost light sm" id="smView" aria-pressed="false">Vue du dessus</button><button type="button" class="btn btn-ghost light sm" id="smFit">Toute la boucle</button><button type="button" class="btn btn-ghost light sm" id="smLocate">Me localiser</button></div>
+      </div>
+      <p class="fine" id="smStatus" role="status"></p>
+    </div>
+    <div class="profile">
+      <div class="pf-head"><h3>Le relief en un regard</h3><p><span id="pfKm">0,0 km</span> · <span id="pfAlt">≈ 401 m</span></p></div>
+      <div class="pf-fig" id="pfFig"><svg id="pfSvg" role="img" aria-label="Profil de la boucle d’après le GPX officiel : départ du village vers 398 m, descente vers 350 m, remontée intermédiaire, point bas vers 302 m au kilomètre 3,7, puis longue remontée vers le village."></svg></div>
+      <label class="ctl"><span class="sr">Position sur la boucle</span><input id="pfRange" type="range" min="0" max="1000" value="0"></label>
+      <p class="fine">Profil issu du tracé GPX officiel. Altitudes indicatives, lissées.</p>
+    </div>
+    <div class="route-facts reveal">
+      <div class="rf-grid">
+        <div><strong id="rfKm">6,0 km</strong><span>par boucle</span></div>
+        <div><strong id="rfDp">≈ 130 m</strong><span>de dénivelé positif</span></div>
+        <div><strong id="rfLow">302 m</strong><span>point bas, au km 3,7</span></div>
+        <div><strong id="rfClimb">+ 66 m</strong><span>la grosse montée, du km 3,7 au km 4,5</span></div>
+      </div>
+      <div class="rf-dl">
+        <h3>Emporte la boucle</h3>
+        <p>Le fichier GPX s’importe dans ta montre (Garmin, Coros, Suunto…), Strava ou toute appli de randonnée, pour aller reconnaître le parcours.</p>
+        <div class="row wrapbtn"><a class="btn btn-orange gpx-dl" id="gpxDl" href="la-boucle-des-copains.gpx" download="la-boucle-des-copains.gpx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1zM5 18h14v2H5z"/></svg>Télécharger le GPX</a><a class="btn btn-ghost light" href="#reglement">Lire le règlement</a></div>
+        <p class="fine" id="gpxStatus" role="status">Sous réserve des autorisations nécessaires. Reconnaissance libre, en respectant le code de la route et les propriétés privées.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section id="reglement" class="band rules-page">
+  <div class="wrap narrow">
+    <div class="head reveal">
+      <p class="kicker dark">Règlement</p>
+      <h2 class="h2">Les règles<br><em>du jeu.</em></h2>
+      <p class="lead">Un format simple à comprendre, dur à tenir. Voici le projet de règlement de la première édition, rédigé en clair.</p>
+    </div>
+    <div class="rule-sum reveal">
+      <div><strong>1</strong><span>départ toutes les heures, de 8 h à 19 h</span></div>
+      <div><strong>≈ 6 km</strong><span>à boucler avant le départ suivant</span></div>
+      <div><strong>18 ans</strong><span>minimum, licence FFA ou PPS</span></div>
+    </div>
+    <div class="articles" id="articles">
+      <details class="art" open><summary><span>Art. 1</span>L’épreuve</summary><p>La Boucle des Copains est un défi de course à pied au format inspiré de la backyard, organisé par l’association Le Coin des Copains (en cours de constitution) à Saint-Georges-d’Espéranche (38790), le samedi 15 mai 2027 de 8 h à 20 h, sous réserve des autorisations nécessaires.</p></details>
+      <details class="art"><summary><span>Art. 2</span>Le principe</summary><p>Un départ est donné toutes les heures, de 8 h à 19 h, soit 12 départs. À chaque départ, les coureurs encore en course parcourent une boucle d’environ 6 km et 130 m de dénivelé positif. Ils doivent revenir au village et être présents dans la zone de départ au signal suivant. Le temps restant avant le départ suivant sert de pause.</p></details>
+      <details class="art"><summary><span>Art. 3</span>Fin de course d’un coureur</summary><p>Le défi d’un coureur s’arrête s’il ne termine pas sa boucle avant le départ suivant, s’il n’est pas dans la zone de départ au signal, s’il abandonne, ou sur décision de l’organisation ou de l’équipe de secours. Tout abandon doit être signalé à l’équipe chrono.</p></details>
+      <details class="art"><summary><span>Art. 4</span>Chronométrage et classement</summary><p>Chaque boucle est chronométrée. Le classement se fait d’abord au nombre de boucles terminées dans les délais, puis, à nombre de boucles égal, au temps cumulé sur l’ensemble de ces boucles : le plus petit temps cumulé l’emporte. Le vainqueur est donc le coureur qui boucle le plus de tours, et le plus vite au total. Pas besoin de faire 12 boucles pour être finisher : chacun vient avec son objectif, et chaque boucle terminée dans les délais compte.</p></details>
+      <details class="art"><summary><span>Art. 5</span>Conditions de participation</summary><p>La course principale est limitée à 150 coureurs, âgés de 18 ans minimum le jour de l’épreuve. Chaque coureur présente une licence de la Fédération française d’athlétisme (FFA) en cours de validité ou, à défaut, son Parcours Prévention Santé (PPS), à obtenir sur <a href="https://pps.athle.fr/" target="_blank" rel="noopener noreferrer">pps.athle.fr</a>.</p></details>
+      <details class="art"><summary><span>Art. 6</span>Inscriptions et tarifs</summary><p>Trois paliers de tarif : 40 €, 45 € puis 50 €. Les frais de la plateforme d’inscription sont à la charge du coureur. <strong>Aucun remboursement n’est possible</strong>, quel que soit le motif. <mark>À confirmer :</mark> date d’ouverture, plateforme, conditions de transfert de dossard.</p></details>
+      <details class="art"><summary><span>Art. 7</span>Base de vie et ravitaillement</summary><p>Une base de vie est prévue au village pour se reposer entre deux boucles, avec un ravitaillement. Chaque coureur peut être assisté par une seule personne, uniquement au village.</p></details>
+      <details class="art"><summary><span>Art. 8</span>Sécurité</summary><p>Un dispositif de secours est prévu pendant toute la durée de l’épreuve. Les coureurs respectent le balisage, les consignes des signaleurs et le code de la route sur les portions ouvertes. Chacun porte assistance à un coureur en difficulté et prévient l’organisation.</p></details>
+      <details class="art"><summary><span>Art. 9</span>Respect du parcours et de la nature</summary><p>Environ un tiers de la boucle emprunte des chemins non revêtus. Aucun déchet n’est jeté hors des zones prévues. Couper le parcours entraîne la mise hors course.</p></details>
+      <details class="art"><summary><span>Art. 10</span>Droit à l’image</summary><p>Les participants acceptent d’être photographiés ou filmés pendant l’épreuve, pour la communication de l’association, sauf demande contraire écrite.</p></details>
+      <details class="art"><summary><span>Art. 11</span>Modification ou annulation</summary><p>L’organisation peut modifier le parcours, les horaires ou annuler l’épreuve en cas de météo dangereuse, de décision des autorités ou de force majeure. <strong>Aucun remboursement n’est possible</strong>, y compris dans ce cas. Le programme de la journée s’adapte aussi au déroulé de la course : si le dernier coureur s’arrête avant 20 h, le défi prend fin et la remise des prix est avancée.</p></details>
+    </div>
+    <p class="fine" id="rulesStatus" role="status"></p>
+  </div>
+</section>
+<!-- Simulateur -->
+<section id="simulateur" class="band sim">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Simulateur</p>
+      <h2 class="h2">Combien de boucles<br><em>tiendrais-tu ?</em></h2>
+      <p class="lead">Règle ton allure et ta fatigue : on te montre ta journée heure par heure, ta distance et le moment où ça devient serré.</p>
+    </div>
+    <div class="planner">
+      <div class="controls">
+        <label class="ctl"><span>Ta première boucle en <output id="oPace">45</output> min</span>
+          <input id="pace" type="range" min="30" max="59" value="45"></label>
+        <label class="ctl"><span>Tu ralentis de <output id="oFat">1</output> min à chaque boucle</span>
+          <input id="fat" type="range" min="0" max="5" step="0.5" value="1"></label>
+        <label class="ctl"><span>Ton objectif : <output id="oGoal">8</output> boucles</span>
+          <input id="goal" type="range" min="1" max="12" value="8"></label>
+        <div class="presets" role="group" aria-label="Profils types">
+          <button type="button" data-p="55,0.5,4">Découverte</button>
+          <button type="button" data-p="45,1,8">Régulier</button>
+          <button type="button" data-p="38,1.5,12">Ambitieux</button>
+        </div>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+      </div>
+      <div class="results">
+        <div class="kpis">
+          <div><strong id="kLoops">8</strong><span>boucles</span></div>
+          <div><strong id="kKm">48</strong><span>km environ</span></div>
+          <div><strong id="kDplus">1 040</strong><span>m D+ environ</span></div>
+          <div><strong id="kEnd">15 h 52</strong><span>arrivée finale</span></div>
+        </div>
+        <div class="hours" id="hours" aria-label="Ta journée heure par heure"></div>
+        <div class="legend"><span><i class="run"></i>Course</span><span><i class="rest"></i>Pause</span><span><i class="off"></i>Hors objectif</span></div>
+        <p class="fine">Estimations fondées sur une boucle d’environ 6 km et 130 m D+. Pour le plaisir, pas pour la science.</p>
+      </div>
+    </div>
+  
+    <div class="sim-more" id="ta-course">
+      <div class="sm-h reveal"><h3>Vis ta journée minute par minute</h3><p>Fais glisser l’horloge ou lance la lecture : où tu serais sur la boucle, ta pause restante et tes kilomètres, avec les réglages ci-dessus.</p></div>
+      <div class="lab">
+      <div class="lab-map">
+        <svg id="labMap" viewBox="0 0 400 300" role="img" aria-label="Ta position simulée sur la boucle"></svg>
+        <div class="lab-status"><span id="labState" class="st">Au village</span><strong id="labClock">08:00</strong><span id="labWhere">Sur la ligne de départ</span></div>
+      </div>
+      <div class="lab-side">
+        <div class="lab-kpi"><div><strong id="labLoop">1</strong><span>boucle en cours</span></div><div><strong id="labKm">0</strong><span>km parcourus</span></div><div><strong id="labRest">—</strong><span>pause avant le départ</span></div></div>
+        <div class="lab-time">
+          <button id="labPlay" class="play" type="button" aria-label="Lancer la journée"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <label class="ctl"><span class="sr">Heure de la journée</span><input id="labRange" type="range" min="0" max="720" value="0" step="1"></label>
+        </div>
+        <ol class="lab-list" id="labList" aria-label="Le détail de tes boucles"></ol>
+      </div>
+    </div>
+    <p class="fine">Simulation indicative sur le tracé officiel de la boucle, à allure régulière.</p>
+    </div>
+    <div class="sim-card" id="carte">
+      <button type="button" class="btn btn-orange" id="cardToggle" aria-expanded="false" aria-controls="cardPanel">Créer ma carte défi à partager</button>
+      <div id="cardPanel" hidden>
+      <div class="card-maker reveal">
+      <div>
+        <h3>Ta carte défi</h3>
+        <p>Une image prête à partager en story, générée avec tes réglages. Partage-la directement (Instagram, WhatsApp, pellicule…) ou enregistre-la.</p>
+        <label class="ctl text"><span>Ton prénom (facultatif)</span><input id="cardName" type="text" maxlength="18" autocomplete="given-name" placeholder="Ex. Camille"></label>
+        <div class="row"><button id="makeCard" class="btn btn-orange" type="button">Créer ma carte</button><button id="copyMsg" class="btn btn-ghost" type="button">Copier un message</button></div>
+        <div class="row share-row" id="shareRow" hidden><button id="shareCard" class="btn btn-orange" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4.5 4.5-1.4 1.4L13 6.8V15h-2V6.8L8.9 8.9 7.5 7.5zM5 13h2v6h10v-6h2v8H5z"/></svg>Partager ma carte</button><button id="saveCard" class="btn btn-ghost" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1zM5 18h14v2H5z"/></svg>Enregistrer l’image</button></div>
+        <p id="cardStatus" class="fine" role="status"></p>
+      </div>
+      <div class="card-out"><img id="cardImg" alt="Ta carte défi personnalisée" hidden><div class="card-empty" id="cardEmpty">Ta carte apparaîtra ici.</div></div>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+<a class="next-page" href="#programme"><span>Étape suivante</span><strong>Le programme</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="programme" data-title="Programme">
+<section id="programme" class="band prog">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Programme</p>
+      <h2 class="h2">Une journée,<br><em>plusieurs façons de courir.</em></h2>
+      <p class="lead">Le Défi 12 h est au cœur de la journée. Autour de lui, si l’organisation le permet : un 10 km, une rando et une boucle pour les jeunes. Les détails arrivent au fil de l’organisation.</p>
+    </div>
+    <div class="prog-days">
+      <div class="prog-day reveal">
+        <p class="pd-k">Vendredi 14 mai · la veille</p>
+        <ol class="pd-list">
+          <li><time>18 h – 20 h</time><div><b>Retrait des dossards</b><span>Pour gagner du temps le jour J.</span></div></li>
+        </ol>
+      </div>
+      <div class="prog-day main reveal">
+        <p class="pd-k">Samedi 15 mai · le grand jour</p>
+        <ol class="pd-list">
+          <li><time>7 h – 8 h</time><div><b>Accueil des coureurs</b><span>Devant la Salle des Sociétés, base de vie : retrait des dossards, installation et préparation du départ.</span></div></li>
+          <li class="hot"><time>8 h</time><div><b>Départ du Défi 12 h</b><span>Une boucle de 6 km au départ de chaque heure, de 8 h à 19 h.</span></div></li>
+          <li class="hot"><time>10 h</time><div><b>Départ du 10 km et de la rando</b><span>Ensemble, sur le même parcours de 10 km.</span></div></li>
+          <li><time>14 h 30</time><div><b>Boucle des jeunes</b><span>Pour les 12 à 17 ans, avec un accompagnateur majeur.</span></div></li>
+          <li><time>19 h</time><div><b>Dernier départ du Défi 12 h</b><span>La douzième boucle.</span></div></li>
+          <li class="hot"><time>20 h</time><div><b>Fin du Défi 12 h</b><span>Au plus tard : le défi se termine dès que le dernier coureur s’arrête.</span></div></li>
+          <li><time>20 h 30</time><div><b>Remise des prix</b><span>À l’honneur : tous les participants. Avancée si le défi se termine plus tôt.</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="pflex reveal">
+      <div class="pf-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 13v11l7 5"/><path class="pf-arr" d="M38 9v8h-8"/></svg></div>
+      <div class="pf-txt">
+        <p class="pf-k">Bon à savoir</p>
+        <h3>Un programme qui vit avec la course</h3>
+        <p>Les horaires du soir suivent le Défi 12 h : dès que le dernier coureur s’arrête, la journée avance avec lui. Les horaires définitifs sont annoncés sur place.</p>
+      </div>
+      <div class="pf-ex" aria-label="Exemple">
+        <span class="pf-tag">Exemple</span>
+        <div class="pf-row"><time>16 h</time><span>Le dernier coureur s’arrête</span></div>
+        <div class="pf-line" aria-hidden="true"></div>
+        <div class="pf-row hot"><time>Ensuite</time><span>Remise des prix avancée</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="epreuves" class="band prog">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Les épreuves</p>
+      <h2 class="h2">Choisis<br><em>ton épreuve.</em></h2>
+    </div>
+    <p class="prog-note reveal"><b>Notre priorité : le Défi 12 h.</b> Pour cette première édition, le 10 km, la rando et la boucle des jeunes ne seront proposés que si l’organisation du défi nous le permet. On vous tient au courant.</p>
+    <div class="prog-cards">
+      <a class="pc main reveal" href="#defi"><span class="pc-t">Défi 12 h</span><strong>Le cœur de la journée</strong><span>6 km chaque heure, de 8 h à 20 h · 150 dossards · 18 ans et plus</span><em>Découvrir le défi →</em></a>
+      <div class="pc reveal"><span class="pc-t">Rando</span><strong>Départ à 10 h</strong><span>Sur le parcours du 10 km.</span><em class="soon">Détails à venir</em></div>
+      <div class="pc reveal"><span class="pc-t">10 km</span><strong>Départ à 10 h</strong><span>Parcours à venir.</span><em class="soon">Détails à venir</em></div>
+      <div class="pc reveal"><span class="pc-t">Boucle des jeunes</span><strong>Départ à 14 h 30</strong><span>De 12 à 17 ans, avec un accompagnateur majeur obligatoire.</span><em class="soon">Détails à venir</em></div>
+    </div>
+    <p class="fine dark">Programme provisoire, susceptible d’évoluer. Sous réserve des autorisations nécessaires.</p>
+  </div>
+</section>
+<!-- Infos pratiques -->
+<section id="infos" class="band infos">
+  <div class="wrap">
+    <div class="inf-main">
+      <p class="kicker">Infos pratiques</p>
+      <h2 class="h2">Tout pour<br><em>prendre le départ.</em></h2>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Samedi 15 mai 2027</dd></div>
+        <div><dt>Horaires</dt><dd>8 h – 20 h</dd><span>12 départs de 8 h à 19 h · fin à 20 h</span></div>
+        <div><dt>Lieu</dt><dd>Saint-Georges-d’Espéranche</dd><span>Devant la Salle des Sociétés · Isère, 38790</span></div>
+        <div><dt>Capacité</dt><dd>150 coureurs</dd></div>
+      </dl>
+      <p class="fine">Date et organisation sous réserve des autorisations nécessaires. Accès et stationnement précisés ultérieurement. Une question ? <a class="link-btn" href="#faq">Voir la FAQ</a>.</p>
+      <div class="row wrapbtn">
+        <a id="dirLink" class="btn btn-orange" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.5562%2C5.0794">Itinéraire vers le départ</a>
+        <button id="calBtn" class="btn btn-ghost light" type="button" data-dialog="calDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 8v10h12V10zm0-4v2h12V6z"/></svg>Ajouter à mon calendrier</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="meteo" class="band weather">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Météo au village</p>
+      <h2 class="h2">Les 7 prochains jours<br><em>à Saint-Georges.</em></h2>
+      <p class="lead">Pour caler tes sorties de reconnaissance sur la boucle. Les prévisions du jour J, le samedi 15 mai, apparaîtront ici à partir du 8 mai 2027.</p>
+    </div>
+    <div class="wx" id="wx" aria-live="polite"><div class="wx-wait">Chargement des prévisions…</div></div>
+    <p class="fine">Prévisions Open-Meteo (données Météo-France et ECMWF), mises à jour plusieurs fois par jour.</p>
+  </div>
+</section>
+
+<section id="coulisses" class="band journal">
+  <div class="wrap narrow">
+    <div class="head reveal">
+      <p class="kicker dark">Coulisses</p>
+      <h2 class="h2">Le journal<br><em>de bord.</em></h2>
+      <p class="lead">De la première idée au départ du 15 mai : les étapes de l’organisation, racontées au fil de l’eau.</p>
+    </div>
+    <div class="j-next reveal" id="jNext"></div>
+    <div class="j-road reveal"><p class="kicker dark">La suite</p><ol id="jRoad"></ol></div>
+    <h3 class="j-h3 reveal">Le journal</h3>
+    <ol class="timeline" id="timeline"></ol>
+    <div class="j-follow reveal"><p>Pour ne rien rater entre deux nouvelles :</p><a class="btn btn-orange" href="https://www.instagram.com/laboucledescopains/" target="_blank" rel="noopener noreferrer">Suivre sur Instagram</a><a class="btn btn-ghost dark" href="https://www.facebook.com/share/19ZbFUZ5Uy/" target="_blank" rel="noopener noreferrer">Suivre sur Facebook</a></div>
+  </div>
+</section>
+<a class="next-page" href="#inscriptions"><span>Étape suivante</span><strong>Les inscriptions</strong><i aria-hidden="true">→</i></a>
+</div>
+
+
+<div class="page" data-page="inscriptions" data-title="Inscriptions">
+<section id="inscriptions" class="band join">
+  <div class="wrap">
+    <div class="join-top">
+      <div class="head reveal">
+        <p class="kicker dark">Inscriptions</p>
+        <h2 class="h2">150 dossards.<br><em>Pas un de plus.</em></h2>
+        <p class="lead">Les inscriptions ne sont pas encore ouvertes. Laisse ton adresse : tu seras parmi les premiers prévenus, avant que les dossards du premier palier ne partent.</p>
+      </div>
+      <div class="gauge reveal" aria-label="Places restantes">
+        <svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" class="g-bg"/><circle id="gaugeArc" cx="110" cy="110" r="96" class="g-fg" pathLength="150" stroke-dasharray="150 150"/></svg>
+        <div class="g-in"><strong id="gaugeNum">150</strong><span>places restantes</span><em>Ouverture prochainement</em></div>
+      </div>
+    </div>
+    <div class="tiers">
+      <article class="tier reveal is-next"><span>Palier 1</span><strong>40 €</strong><p>Le tarif le plus doux, pour les plus rapides à s’inscrire.</p><b class="t-flag">Au lancement</b></article>
+      <article class="tier reveal"><span>Palier 2</span><strong>45 €</strong><p>Le tarif intermédiaire.</p></article>
+      <article class="tier reveal"><span>Palier 3</span><strong>50 €</strong><p>Le dernier palier.</p></article>
+    </div>
+    <p class="fine center">Frais de la plateforme d’inscription en sus, à la charge du coureur. Seuils de chaque palier précisés à l’ouverture.</p>
+    <div class="signup reveal" id="alerte">
+      <div class="su-copy">
+        <h3>Préviens-moi à l’ouverture</h3>
+        <p>Un seul message, le jour où les inscriptions ouvrent. Pas de publicité, pas de revente d’adresse.</p>
+        <button type="button" class="btn btn-orange is-locked" id="regBtn" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3h2v11H5V10zm2 0h6V7a3 3 0 00-6 0z"/></svg>Inscriptions bientôt ouvertes</button>
+      </div>
+      <form class="su-form" id="alertForm" novalidate>
+        <div class="f2">
+          <label class="fld"><span>Prénom</span><input name="prenom" required maxlength="24" autocomplete="given-name"></label>
+          <label class="fld"><span>Ville</span><input name="ville" maxlength="32" autocomplete="address-level2" placeholder="Ex. Vienne"></label>
+        </div>
+        <label class="fld"><span>E-mail</span><input name="email" type="email" required maxlength="80" autocomplete="email" inputmode="email"></label>
+        <fieldset class="chips" aria-label="Distance depuis Saint-Georges"><legend>Tu viens de…</legend>
+          <label><input type="radio" name="km" value="0" checked><span>Moins de 20 km</span></label><label><input type="radio" name="km" value="1"><span>20 à 50 km</span></label><label><input type="radio" name="km" value="2"><span>50 à 100 km</span></label><label><input type="radio" name="km" value="3"><span>Plus loin</span></label>
+        </fieldset>
+        <label class="ctl"><span>Mon objectif : <output id="aGoalO">8</output> boucles</span><input name="objectif" id="aGoal" type="range" min="1" max="12" value="8"></label>
+        <label class="tick"><input type="checkbox" name="mur" checked><span>Afficher mon prénom, ma ville et mon objectif sur le mur des futurs coureurs</span></label>
+        <label class="tick"><input type="checkbox" name="binome"><span>Je cherche un binôme pour m’entraîner ou courir</span></label>
+        <button class="btn btn-orange" type="submit">Me prévenir</button>
+        <p class="fine" id="alertStatus" role="status"></p>
+      </form>
+      <div class="su-done" id="alertDone" hidden>
+        <div class="bib-card"><span class="bc-top">La Boucle des Copains · 15.05.2027</span><strong id="bibName">Camille</strong><span class="bc-goal" id="bibGoal">Objectif 8 boucles</span><span class="bc-num">Dossard à venir</span></div>
+        <p id="alertMsg"><b>C’est noté.</b> Tu seras prévenu dès l’ouverture.</p>
+        <div class="row wrapbtn"><a class="btn btn-orange" href="#mur">Voir le mur</a><button type="button" class="btn btn-ghost dark" id="alertAgain">Modifier</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="pack" class="band pack">
+  <div class="wrap pack-grid">
+    <div class="pack-head reveal">
+      <div><p class="kicker"><i></i>Compris dans ton inscription</p>
+      <h2 class="h2">Le pack <em>coureur.</em></h2></div>
+      <p class="lead">Un t-shirt, une médaille… et quelques surprises. Fais tourner les deux premiers, on garde le secret sur le reste.</p>
+    </div>
+    <div class="pack-show reveal">
+      <figure class="pk-panel pk-tee" id="pkTee">
+        <canvas id="teeCanvas" role="img" aria-label="Le t-shirt 1re édition en 3D : maillot vert foncé à lignes de niveau, bandes orange, drapeau et montagnes sur les manches, village et clocher devant, grand logo, slogan et 1re édition 2027 dans le dos. Fais glisser pour le faire tourner."></canvas>
+        <div class="pk-flat" aria-hidden="true"><img src="pack-thumb-tee.webp" alt="" loading="lazy" decoding="async"></div>
+        <figcaption class="pk-cap"><b>Le t-shirt</b><span id="pkSideTxt">Devant</span></figcaption>
+        <div class="pk-bar">
+          <div class="pk-seg" role="group" aria-label="Face du t-shirt"><button type="button" data-side="front" class="on" aria-pressed="true">Devant</button><button type="button" data-side="back" aria-pressed="false">Dos</button></div>
+          <button type="button" class="pk-round" id="pkZoom" aria-pressed="false" aria-label="Zoomer sur le logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 015.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10zm-1 2h2v2h2v2h-2v2H9v-2H7V9h2z"/></svg></button>
+        </div>
+      </figure>
+      <figure class="pk-panel pk-medal pack-stage" id="pack3d">
+        <canvas id="packCanvas" role="img" aria-label="La médaille finisher en 3D. Fais glisser pour la faire tourner."></canvas>
+        <div class="pk-flat" aria-hidden="true"><img src="pack-medal-front.webp" alt="" loading="lazy" decoding="async"></div>
+        <figcaption class="pk-cap"><b>La médaille</b><span>Fais-la tourner</span></figcaption>
+        <div class="pk-bar"><button type="button" class="pk-flip" id="pkFlip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L8 6l4 4V7a5 5 0 015 5h2a7 7 0 00-7-7zm-5 7H5a7 7 0 007 7v3l4-4-4-4v3a5 5 0 01-5-5z"/></svg>Voir le dos</button></div>
+      </figure>
+      <figure class="pk-panel pk-mystery">
+        <figcaption class="pk-cap"><b>Et plus encore</b><span>Chut…</span></figcaption>
+        <div class="pm-box" aria-hidden="true"><svg viewBox="0 0 120 120"><rect class="pm-b" x="18" y="52" width="84" height="56" rx="8"/><rect class="pm-l" x="12" y="38" width="96" height="18" rx="6"/><rect class="pm-r" x="54" y="38" width="12" height="70"/><path class="pm-n" d="M60 38c-8-14-30-16-28-4 2 9 20 6 28 4zm0 0c8-14 30-16 28-4-2 9-20 6-28 4z"/></svg><span class="pm-q">?</span></div>
+        <p class="pm-txt"><b>D’autres cadeaux attendent les coureurs.</b><span>On garde le secret jusqu’au jour&nbsp;J.</span></p>
+      </figure>
+    </div>
+    <div class="pack-foot reveal">
+      <div class="tee-buy">
+        <img src="pack-thumb-tee.webp" alt="" loading="lazy" decoding="async">
+        <div class="tb-txt"><p class="tb-k">Pour tous, coureurs ou pas</p><h3>Porte les couleurs de la boucle</h3><p>Un t-shirt en plus pour un proche, ou le t-shirt seul pour soutenir l’association sans courir : c’est possible, sur commande. Prix communiqué sur demande.</p></div>
+        <button type="button" class="btn btn-orange" data-kind="tshirt">Commander un t-shirt</button>
+      </div>
+      <p class="pack-wip">Visuels provisoires</p>
+    </div>
+  </div>
+</section>
+<section id="mur" class="band wall">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Le mur des futurs coureurs</p>
+      <h2 class="h2">Ils seront<br><em>sur la ligne.</em></h2>
+      <p class="lead">Chaque personne qui demande à être prévenue peut apparaître ici. À l’ouverture, le mur deviendra celui des inscrits.</p>
+    </div>
+    <div class="wall-grid">
+      <div class="radar-box reveal">
+        <svg id="radar" viewBox="0 0 400 400" role="img" aria-label="D’où viennent les futurs coureurs"></svg>
+        <div class="radar-legend"><span><i class="me"></i>Saint-Georges-d’Espéranche</span><span id="radarCount">0 futur coureur</span></div>
+      </div>
+      <div class="wall-list">
+        <div class="wall-stats" id="wallStats"><div><strong>0</strong><span>sur le mur</span></div><div><strong>—</strong><span>objectif moyen</span></div><div><strong>—</strong><span>viennent de moins de 20 km</span></div></div>
+        <ul class="bibs-wall" id="wallList" aria-live="polite"></ul>
+        <p class="wall-empty" id="wallEmpty">Le mur attend son premier coureur. <a href="#alerte">Et si c’était toi ?</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="binome" class="band duo">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Trouve ton binôme</p>
+      <h2 class="h2">Seul, on va vite.<br><em>À deux, on va loin.</em></h2>
+      <p class="lead">Cherche un partenaire d’entraînement ou de course qui vise le même nombre de boucles et la même allure. On met en avant ceux qui te ressemblent.</p>
+    </div>
+    <div class="duo-grid">
+      <form class="duo-form reveal" id="duoForm" novalidate>
+        <h3>Ma fiche</h3>
+        <div class="f2"><label class="fld"><span>Prénom</span><input name="prenom" required maxlength="24" autocomplete="given-name"></label><label class="fld"><span>Ville</span><input name="ville" maxlength="32" placeholder="Ex. Heyrieux"></label></div>
+        <label class="ctl"><span>Objectif : <output id="dGoalO">8</output> boucles</span><input name="objectif" id="dGoal" type="range" min="1" max="12" value="8"></label>
+        <label class="ctl"><span>Première boucle en <output id="dPaceO">45</output> min</span><input name="allure" id="dPace" type="range" min="30" max="59" value="45"></label>
+        <label class="fld"><span>Un mot (facultatif)</span><input name="mot" maxlength="90" placeholder="Ex. Sorties le dimanche matin vers Vienne"></label>
+        <label class="fld"><span>Instagram pour te contacter (facultatif)</span><input name="insta" maxlength="30" placeholder="@ton.compte" autocapitalize="off"></label>
+        <button class="btn btn-orange" type="submit">Publier ma fiche</button>
+        <p class="fine dark" id="duoStatus" role="status"></p>
+      </form>
+      <div class="duo-list">
+        <div class="duo-filter" role="group" aria-label="Filtrer"><button type="button" class="on" data-f="match">Qui me ressemblent</button><button type="button" data-f="all">Tout le monde</button></div>
+        <ul id="duoList" class="duo-cards" aria-live="polite"></ul>
+        <p class="wall-empty dark" id="duoEmpty">Personne pour l’instant. Publie ta fiche : le premier binôme commence souvent comme ça.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<a class="next-page" href="#benevoles"><span>Étape suivante</span><strong>Devenir bénévole</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="benevoles" data-title="Bénévoles">
+<section id="benevoles" class="band crew bsimple">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Bénévoles</p>
+      <h2 class="h2">Sans eux,<br><em>pas de boucle.</em></h2>
+      <p class="lead">Une heure ou toute la journée, la veille ou le jour J : chaque coup de main compte. Pas besoin d’expérience, on t’explique tout.</p>
+    </div>
+    <div class="bs-grid">
+      <div>
+        <p class="bs-h reveal">Quelques exemples de missions</p>
+        <ul class="bs-missions"><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h2v18H5zm4 2h10l-3 4 3 4H9z"/></svg></span><span class="bm-k">Parcours</span><b>Baliser la boucle</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 18H2zm-1 7v5h2V9zm0 7v2h2v-2z"/></svg></span><span class="bm-k">Sécurité</span><b>Signaleur sur un croisement</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-8 8c0-4 4-6 8-6s8 2 8 6z"/></svg></span><span class="bm-k">Accueil</span><b>Accueil et dossards</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10l-1 7a4 4 0 01-3 3.9V20h3v2H8v-2h3v-7.1A4 4 0 018 9z"/></svg></span><span class="bm-k">Ravito</span><b>Servir le ravitaillement</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11h-5v-6H9v6z"/></svg></span><span class="bm-k">Village</span><b>Buvette et restauration</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v-2H3zm2-3h14l-7-12z"/></svg></span><span class="bm-k">Logistique</span><b>Montage et démontage</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a9 9 0 110 18 9 9 0 010-18zm-1 4v6l5 3 1-1.6-4-2.4V8zM9 1h6v2H9z"/></svg></span><span class="bm-k">Course</span><b>Chrono et départs</b></li><li class="reveal"><span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-2 3H3v13h18V7h-4l-2-3zm3 5a4.5 4.5 0 110 9 4.5 4.5 0 010-9z"/></svg></span><span class="bm-k">Ambiance</span><b>Photos et réseaux</b></li></ul>
+        <p class="fine">… et bien d’autres. Dis-nous ce qui te plairait, on trouve ensemble.</p>
+      </div>
+      <form id="crewForm" class="bs-form reveal" novalidate>
+        <h3>Je veux aider</h3>
+        <p>Laisse-nous un moyen de te joindre, on te recontacte.</p>
+        <label class="fld"><span>Prénom</span><input name="prenom" required maxlength="24" autocomplete="given-name"></label>
+        <label class="fld"><span>Téléphone ou e-mail</span><input name="contact" required maxlength="80" autocomplete="email"></label>
+        <label class="fld"><span>Un mot (facultatif)</span><textarea name="message" rows="3" maxlength="400" placeholder="Tes dispos, une mission qui te tente…"></textarea></label>
+        <button class="btn btn-orange" type="submit">Envoyer</button>
+        <p class="fine" id="crewStatus" role="status"></p>
+        <p class="bs-alt">Tu préfères écrire ? <button type="button" class="link-btn" data-kind="benevole">Envoyer un mail</button></p>
+      </form>
+    </div>
+  </div>
+</section>
+<a class="next-page" href="#partenaires"><span>Étape suivante</span><strong>Les partenaires</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="partenaires" data-title="Partenaires">
+<section id="mur-partenaires" class="band pwall">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Ils feront la boucle avec nous</p>
+      <h2 class="h2">Le mur<br><em>des partenaires.</em></h2>
+    </div>
+    <div class="plogos" id="plogos"></div>
+    <div class="pack-hero reveal">
+      <div><p class="kicker">Partenaire recherché</p><h3>Le pack coureur cherche son parrain</h3><p>Le t-shirt et la médaille de la première édition, remis à chaque coureur, peuvent porter le nom d’un partenaire. Une visibilité qui part avec 150 coureurs et dure bien après la course.</p><div class="pack-cta"><button type="button" class="btn btn-orange" data-kind="partenaire">Parrainer le pack</button><a class="btn btn-ghost" href="#pack">Voir le pack en 3D</a></div></div>
+      <a class="pack-vis" href="#pack" aria-label="Voir le t-shirt et la médaille en 3D">
+        <span class="pv-bubble" aria-hidden="true"></span>
+        <img class="pv-tee" src="pack-thumb-tee.webp" alt="" loading="lazy" decoding="async">
+        <img class="pv-medal" src="pack-thumb-medal.webp" alt="" loading="lazy" decoding="async">
+        <i class="pv-logo">Votre logo ici</i>
+        <span class="pv-go">Tourner en 3D <b aria-hidden="true">→</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- Partenaires -->
+<section id="partenaires" class="band partners">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Partenaires</p>
+      <h2 class="h2">Un partenariat<br><em>taillé pour vous.</em></h2>
+      <p class="lead">Commerçants, artisans, entreprises : il n’y a pas de formule toute faite. Chaque partenariat se construit avec vous, selon vos envies, votre activité et ce que vous souhaitez apporter à la première édition.</p>
+    </div>
+    <div class="p-steps">
+      <article class="reveal"><span class="p-n">1</span><h3>On se rencontre</h3><p>Un café, un appel : vous nous parlez de votre activité et de ce qui vous ferait plaisir.</p></article>
+      <article class="reveal"><span class="p-n">2</span><h3>On construit ensemble</h3><p>Soutien financier, produits, lots, matériel ou coup de main : on choisit ensemble la forme et les contreparties.</p></article>
+      <article class="reveal"><span class="p-n">3</span><h3>On fait vivre la boucle</h3><p>Le jour J et avant, votre soutien est mis en valeur auprès des coureurs, des familles et du village.</p></article>
+    </div>
+    <div class="p-ideas reveal">
+      <h3>Quelques idées de contreparties</h3>
+      <ul>
+        <li>Votre logo sur nos supports et le panneau partenaires</li>
+        <li>Des publications et stories sur Instagram</li>
+        <li>Des dossards offerts pour vos équipes ou vos clients</li>
+        <li>Une présence au village le jour de la course</li>
+        <li>Votre nom associé à un départ ou à une remise de prix</li>
+        <li>La mise en avant de vos produits utilisés ou offerts</li>
+      </ul>
+      <p class="fine">Exemples non exhaustifs : tout se discute, du plus petit coup de pouce au partenariat majeur.</p>
+    </div>
+    <div class="p-cta reveal">
+      <p>Envie d’en parler ? Écrivez-nous à <b>laboucledescopains@hotmail.com</b></p>
+      <a class="btn btn-orange" data-kind="partenaire" href="mailto:laboucledescopains@hotmail.com">Devenir partenaire</a>
+    </div>
+  </div>
+</section>
+
+
+<a class="next-page" href="#faq"><span>Étape suivante</span><strong>Questions fréquentes</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="faq" data-title="Questions fréquentes">
+<section id="faq" class="band faqpage">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">FAQ</p>
+      <h2 class="h2">Tes questions,<br><em>nos réponses.</em></h2>
+      <p class="lead">Tout ce qu’on nous demande le plus souvent, en bref. Pas trouvé ? Écris-nous.</p>
+    </div>
+    <div class="fq-tools reveal"><label class="fq-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 015.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></svg><span class="sr">Chercher une question</span><input id="fqQ" type="search" placeholder="Chercher : licence, pack, parking…" autocomplete="off"></label><div class="fq-cats" role="group" aria-label="Thèmes"><button type="button" class="on" data-fq="all">Tout</button><button type="button" data-fq="0">Le Défi 12 h</button><button type="button" data-fq="1">Inscriptions</button><button type="button" data-fq="2">Sur place</button><button type="button" data-fq="3">Les autres épreuves</button><button type="button" data-fq="4">Aider la boucle</button></div></div>
+    <div class="fq-grid">
+      <div class="faq fq-g reveal" data-fq="0"><h3>Le Défi 12 h</h3><details><summary>Faut-il courir pendant les 12 heures ?</summary><p>Non : fixe-toi ton propre objectif. Tu peux t’arrêter à la fin d’une boucle. Pas besoin de faire 12 boucles pour être finisher : chaque boucle terminée dans les délais compte.</p></details><details><summary>Comment se passe une boucle ?</summary><p>Un départ est donné toutes les heures, de 8 h à 19 h. Tu parcours une boucle d’environ 6 km et 130 m de dénivelé positif, puis tu dois être dans la zone de départ au signal suivant. Le temps qui reste te sert de pause.</p></details><details><summary>Que se passe-t-il si je rate un départ ?</summary><p>Ton défi s’arrête si tu ne termines pas ta boucle avant le départ suivant ou si tu n’es pas dans la zone de départ au signal. Tout abandon se signale à l’équipe chrono.</p></details><details><summary>À quelle heure a lieu la remise des prix ?</summary><p>Elle est prévue à 20 h 30, mais le programme s’adapte au déroulé de la course : si le dernier coureur s’arrête plus tôt, à 16 h par exemple, la remise des prix est avancée. Les horaires sont annoncés sur place. <a class="link-btn" href="#programme">Voir le programme</a></p></details><details><summary>Comment est fait le classement ?</summary><p>Chaque boucle est chronométrée. On est classé au nombre de boucles terminées dans les délais, puis, à égalité, au plus petit temps cumulé. <a class="link-btn" href="#reglement">Lire le règlement</a></p></details><details><summary>Combien de boucles pourrais-je faire ?</summary><p>Le simulateur te montre ta journée heure par heure selon ton allure et ta fatigue. <a class="link-btn" href="#simulateur">Essayer le simulateur</a></p></details></div>
+      <div class="faq fq-g reveal" data-fq="1"><h3>Inscriptions</h3><details><summary>Quand pourra-t-on s’inscrire ?</summary><p>Les inscriptions ne sont pas encore ouvertes. 150 dossards sont prévus, avec trois paliers de tarif : 40 €, 45 € et 50 € (frais de plateforme en sus). <a class="link-btn" href="#alerte">Demande à être prévenu</a> : tu recevras un message le jour de l’ouverture.</p></details><details><summary>Puis-je être remboursé ?</summary><p>Non : aucun remboursement n’est possible, quel que soit le motif, y compris en cas d’annulation de l’épreuve. <a class="link-btn" href="#reglement">Lire le règlement</a></p></details><details><summary>Qui peut participer ?</summary><p>Les coureurs de 18 ans minimum le jour de l’épreuve, avec une licence FFA en cours de validité ou, à défaut, le Parcours Prévention Santé (PPS), à obtenir sur pps.athle.fr.</p></details><details><summary>Qu’y a-t-il dans le pack coureur ?</summary><p>Le t-shirt de la 1<sup>re</sup> édition et la médaille finisher, compris dans le prix de l’inscription. Un t-shirt en plus est possible sur demande. <a class="link-btn" href="#pack">Voir le pack en 3D</a></p></details><details><summary>Je cherche quelqu’un pour m’entraîner ou courir avec moi</summary><p>Écris-nous en choisissant « Trouver un binôme » : dis-nous ton objectif, ton allure et ta ville, on t’aide à trouver un partenaire. <button type="button" class="link-btn" data-kind="binome">Trouver un binôme</button></p></details></div>
+      <div class="faq fq-g reveal" data-fq="2"><h3>Sur place</h3><details><summary>Où se retrouver ?</summary><p>Départ et arrivée devant la Salle des Sociétés de Saint-Georges-d’Espéranche (38790), qui sera aussi la base de vie des coureurs. Accès et stationnement précisés ultérieurement. <a class="link-btn" href="#infos">Infos pratiques</a></p></details><details><summary>Y a-t-il une base de vie et un ravitaillement ?</summary><p>Oui : une base de vie au village pour se reposer entre deux boucles, avec un ravitaillement.</p></details><details><summary>Puis-je être assisté ?</summary><p>Chaque coureur peut être assisté par une seule personne, uniquement au village.</p></details><details><summary>Le parcours est-il définitif ?</summary><p>Le tracé est arrêté : environ 6 km et 130 m D+, dont un tiers de chemins. Il est à découvrir en vue satellite et à télécharger en GPX. Il reste soumis aux autorisations nécessaires. <a class="link-btn" href="#parcours">Voir le parcours</a></p></details><details><summary>Et la sécurité ?</summary><p>Un dispositif de secours est prévu pendant toute la durée de l’épreuve. Les coureurs respectent le balisage, les consignes des signaleurs et le code de la route sur les portions ouvertes.</p></details></div>
+      <div class="faq fq-g reveal" data-fq="3"><h3>Les autres épreuves</h3><details><summary>Y a-t-il d’autres épreuves que le Défi 12 h ?</summary><p>Un 10 km et une rando sur le même parcours (départ à 10 h), puis une boucle des jeunes à 14 h 30, si l’organisation du défi le permet pour cette première édition. <a class="link-btn" href="#epreuves">Voir les épreuves</a></p></details><details><summary>Les jeunes peuvent-ils courir ?</summary><p>La boucle des jeunes est prévue à 14 h 30, de 12 à 17 ans, avec un accompagnateur majeur obligatoire. Le Défi 12 h est réservé aux 18 ans et plus.</p></details></div>
+      <div class="faq fq-g reveal" data-fq="4"><h3>Aider la boucle</h3><details><summary>Comment devenir bénévole ?</summary><p>Accueil, ravitaillement, signaleurs, buvette… Laisse-nous ton prénom et un moyen de te joindre sur la page Bénévoles, on te recontacte. <a class="link-btn" href="#benevoles">Devenir bénévole</a></p></details><details><summary>Comment devenir partenaire ?</summary><p>Soutien financier, produits, lots, matériel ou coup de main : on construit ensemble un partenariat sur mesure. <a class="link-btn" href="#partenaires">Devenir partenaire</a></p></details></div>
+    </div>
+    <p class="fq-none" id="fqNone" hidden>Aucune question ne correspond. <button type="button" class="link-btn" data-kind="question">Pose-la nous directement</button>.</p>
+    <div class="fq-ask reveal"><div><b>Une autre question ?</b><span>On te répond rapidement par mail.</span></div><button type="button" class="btn btn-orange" data-kind="question">Poser une question</button></div>
+  </div>
+</section>
+<a class="next-page" href="#accueil"><span>Retour</span><strong>À l’accueil</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="direct" data-title="Jour J en direct">
+<section id="direct" class="band live">
+  <div class="wrap">
+    <div class="live-top">
+      <div class="head">
+        <p class="kicker"><i class="live-dot"></i><span id="liveKicker">Jour J · démonstration</span></p>
+        <h2 class="h2">Suis la course<br><em>en direct.</em></h2>
+        <p class="lead">Le 15 mai, cette page suivra la course heure par heure : coureurs encore en lice, boucle en cours, derniers résistants. Familles et copains suivront tout depuis leur téléphone.</p>
+      </div>
+      <p class="demo-flag" id="demoFlag"><b>Démonstration.</b> Données fictives, générées pour montrer le futur direct. Les dossards ne correspondent à personne.</p>
+    </div>
+    <div class="live-board">
+      <div class="lb-ring"><svg id="liveRing" viewBox="0 0 400 400" role="img" aria-label="Coureurs en course sur la boucle (démonstration)"></svg>
+        <div class="lb-center"><span>Heure de course</span><strong id="liveClock">08:00</strong><em id="liveLoop">Boucle 1</em></div></div>
+      <div class="lb-side">
+        <div class="lb-kpi"><div><strong id="liveIn">150</strong><span>encore en course</span></div><div><strong id="liveOut">0</strong><span>défis terminés</span></div><div><strong id="liveKm">0</strong><span>km au total</span></div></div>
+        <div class="lb-curve"><svg id="liveCurve" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+        <div class="lab-time"><button id="livePlay" class="play" type="button" aria-label="Lancer la démonstration"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><label class="ctl"><span class="sr">Heure de la démonstration</span><input id="liveRange" type="range" min="0" max="720" value="0"></label></div>
+        <ul class="feed" id="liveFeed" aria-live="off"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="resultats" class="band results">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker dark">Résultats</p>
+      <h2 class="h2">Le classement,<br><em>boucle par boucle.</em></h2>
+      <p class="lead">Classement au nombre de boucles, puis au temps cumulé. Après la course, chacun retrouvera ses temps boucle par boucle et son diplôme à télécharger.</p>
+    </div>
+    <div class="res-tools"><label class="fld"><span>Chercher un dossard</span><input id="resFind" inputmode="numeric" maxlength="3" placeholder="Ex. 27"></label><p class="demo-flag small">Démonstration · données fictives</p></div>
+    <div class="scroll"><table class="res" id="resTable"><thead><tr><th>Rang</th><th>Dossard</th><th class="n">Boucles</th><th class="n">km</th><th class="n">Temps cumulé</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="cert" id="cert" hidden></div>
+  </div>
+</section>
+<section id="album" class="band album">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Album</p>
+      <h2 class="h2">Les plus belles<br><em>images de la journée.</em></h2>
+      <p class="lead">Les photos de la première édition arriveront ici après la course. D’ici là, partage tes sorties sur la boucle avec #laboucledescopains.</p>
+    </div>
+    <div class="album-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+<a class="next-page" href="#accueil"><span>Retour</span><strong>À l’accueil</strong><i aria-hidden="true">→</i></a>
+</div>
+
+<div class="page" data-page="stats" data-title="Statistiques">
+<section id="stats" class="band statspage">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Espace organisation</p>
+      <h2 class="h2">Statistiques<br><em>de visite.</em></h2>
+      <p class="lead">Visites, pages vues et inscriptions aux listes, sans cookie publicitaire.</p>
+    </div>
+    <div id="statsBody" class="stats-body"><p class="wall-empty">Chargement…</p></div>
+  </div>
+</section>
+<a class="next-page" href="#accueil"><span>Retour</span><strong>À l’accueil</strong><i aria-hidden="true">→</i></a>
+
+</div>
+</main>
+
+<footer>
+  <nav class="footmap" aria-label="Plan du site">
+    <div><b>La course</b><a href="#format">Le format</a><a href="#parcours">Le parcours</a><a href="#reglement">Le règlement</a><a href="#simulateur">Simulateur</a></div>
+    <div><b>Programme</b><a href="#programme">La journée</a><a href="#epreuves">Les épreuves</a><a href="#infos">Infos pratiques</a><a href="#meteo">Météo</a><a href="#coulisses">Coulisses</a></div>
+    <div><b>Participer</b><a href="#inscriptions">Inscriptions</a><a href="#pack">Le pack coureur</a><a href="#mur">Le mur des coureurs</a><a href="#binome">Trouve ton binôme</a><a href="#benevoles">Devenir bénévole</a></div>
+    <div><b>Et aussi</b><a href="#partenaires">Partenaires</a><a href="#faq">FAQ</a><a href="#direct">Jour J (démonstration)</a><a href="#stats" data-claude-only>Statistiques de visite</a><button type="button" class="link-btn" data-kind="question">Nous écrire</button></div>
+  </nav>
+  <div class="legal">
+    <details><summary>Mentions légales</summary><p><b>Éditeur du site :</b> Le Coin des Copains, association loi 1901 (déclaration en cours), organisatrice de La Boucle des Copains. Siège : Mairie, Place de l’Hôtel de Ville, 38790 Saint-Georges-d’Espéranche. Contact : laboucledescopains@hotmail.com.</p><p><b>Directeur de la publication :</b> Romain Petrini, président de l’association.</p><p><b>Hébergement :</b> Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (netlify.com).</p><p>Les textes, photos, vidéos et le logo de La Boucle des Copains ne peuvent pas être réutilisés sans accord de l’association. Les informations sur la course (programme, parcours, tarifs) peuvent évoluer : seule la version publiée au moment de l’inscription fait foi.</p></details>
+    <details><summary>Crédits</summary><p>Film d’ouverture et vidéo d’ambiance : images de Tường Chopper &amp; Alin Serban / Pexels (licence Pexels). Musique du film : « House 02 », Lily J / Mixkit (licence Mixkit Stock Music Free). Rendu 3D : Three.js (licence MIT). Carte : MapLibre GL JS (licence BSD) et Leaflet (licence BSD) ; images satellite et plan © IGN Géoplateforme (Licence ouverte Etalab 2.0) ; relief : tuiles Terrarium (Mapzen, AWS Open Data). Météo : Open-Meteo.com (CC BY 4.0). Polices : Barlow Condensed et DM Sans (SIL Open Font License). Paysage 3D, village et coureurs : illustrations, sans valeur cartographique. Logos partenaires : propriété de leurs détenteurs.</p></details>
+    <details><summary>Confidentialité</summary><p><b>Tes demandes :</b> les demandes envoyées depuis le site (bénévole, alerte d’ouverture, t-shirt, partenariat, binôme, question) passent par un formulaire Google Forms. Les réponses sont enregistrées chez Google et lues uniquement par l’équipe d’organisation, pour te répondre et organiser la course. Elles ne sont jamais vendues, publiées ni transmises à des tiers, et sont conservées le temps de l’organisation de l’édition 2027.</p><p><b>Tes droits :</b> tu peux demander à consulter, corriger ou supprimer tes informations en écrivant à laboucledescopains@hotmail.com. Tu peux aussi saisir la CNIL (cnil.fr).</p><p><b>Mesure d’audience :</b> statistiques de visite anonymes (Umami), sans cookie et sans publicité.</p><p><b>Services utilisés par le site :</b> la carte charge des images de l’IGN et un relief hébergé par Amazon Web Services, la météo vient d’Open-Meteo : ces services reçoivent l’adresse technique de ton appareil, comme pour toute page web. La carte défi est créée dans ton navigateur et n’est envoyée nulle part. Tes préférences (son, animations) restent dans ton navigateur.</p></details>
+  </div>
+  <div class="foot-row"><span>Le Coin des Copains · association en cours de constitution</span><button id="motionBtn" type="button" aria-pressed="false">Animations : actives</button><a href="#haut" data-top>Remonter ↑</a></div>
+</footer>
+
+
+<!-- Fenêtre « écrire un mail » : fonctionne partout, même quand la messagerie ne s'ouvre pas toute seule -->
+<dialog id="mailDialog" class="sheet" aria-labelledby="mailTitle">
+  <form method="dialog" class="sheet-x"><button aria-label="Fermer">×</button></form>
+  <h3 id="mailTitle">Écrire aux organisateurs</h3>
+  <p class="sheet-sub">Le mail est déjà rédigé : complète les [crochets], signe et envoie.</p>
+  <label class="sheet-field"><span>Objet</span><input id="mailSubjectInput" type="text"></label>
+  <label class="sheet-field"><span>Message</span><textarea id="mailBody" rows="9"></textarea></label>
+  <div id="mailDirect" class="sheet-direct" hidden>
+    <div class="f2"><label class="sheet-field"><span>Ton nom</span><input id="mdName" type="text" maxlength="60" autocomplete="name"></label><label class="sheet-field"><span>Ton e-mail</span><input id="mdEmail" type="email" maxlength="80" autocomplete="email"></label></div>
+    <button type="button" id="mdSend" class="btn btn-orange">Envoyer le message</button>
+    <p class="fine" id="mdStatus" role="status"></p>
+  </div>
+  <p class="sheet-label" id="mailOrLabel">Envoyer avec :</p>
+  <div class="sheet-grid">
+    <a id="mailApp" class="opt" target="_blank" rel="noopener" href="mailto:laboucledescopains@hotmail.com"><b>Ma messagerie</b><span>Mail, Outlook, application du téléphone</span></a>
+    <a id="mailGmail" class="opt" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/"><b>Gmail</b><span>dans le navigateur</span></a>
+    <a id="mailOutlook" class="opt" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/"><b>Outlook / Hotmail</b><span>dans le navigateur</span></a>
+  </div>
+  <p class="sheet-label">Ou copier et coller :</p>
+  <div class="sheet-addr"><input id="mailAddr" type="text" readonly value="laboucledescopains@hotmail.com" aria-label="Adresse e-mail"><button type="button" id="copyAddr" class="btn btn-ghost-dark btn-sm">Copier l’adresse</button><button type="button" id="copyBody" class="btn btn-ghost-dark btn-sm">Copier le message</button></div>
+  <p class="fine" id="mailStatus" role="status"></p>
+</dialog>
+
+<!-- Fenêtre « ajouter au calendrier » -->
+<dialog id="calDialog" class="sheet" aria-labelledby="calTitle">
+  <form method="dialog" class="sheet-x"><button aria-label="Fermer">×</button></form>
+  <h3 id="calTitle">Ajouter à mon calendrier</h3>
+  <p class="sheet-sub">Samedi 15 mai 2027 · 8 h – 20 h · Saint-Georges-d’Espéranche</p>
+  <div class="sheet-grid">
+    <a id="gCal" class="opt" target="_blank" rel="noopener noreferrer"><b>Google Agenda</b><span>Android, ordinateur, iPhone</span></a>
+    <a id="icsLink" class="opt" href="la-boucle-2027.ics" download="la-boucle-des-copains-2027.ics"><b>Apple Calendrier</b><span id="icsHint">iPhone, Mac (fichier .ics)</span></a>
+    <a id="oCal" class="opt" target="_blank" rel="noopener noreferrer"><b>Outlook.com</b><span>Hotmail, Live</span></a>
+    <a id="mCal" class="opt" target="_blank" rel="noopener noreferrer"><b>Microsoft 365</b><span>Outlook pro ou école</span></a>
+  </div>
+  <p class="fine" id="calNote"></p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="preview-model.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

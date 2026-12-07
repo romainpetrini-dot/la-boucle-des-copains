@@ -1,0 +1,4 @@
+AddType text/calendar .ics
+AddType video/mp4 .mp4
+
+AddType application/gpx+xml .gpx

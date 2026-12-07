@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//La Boucle des Copains//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lbdc-20270515@laboucledescopains
+DTSTAMP:20261203T140000Z
+DTSTART:20270515T060000Z
+DTEND:20270515T180000Z
+SUMMARY:La Boucle des Copains
+LOCATION:Salle des Sociétés\, Saint-Georges-d’Espéranche 38790
+DESCRIPTION:Défi 12 h. 12 départs de 8 h à 19 h\, fin à 20 h (heure de Paris)
+ . Infos : laboucledescopains@hotmail.com
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:La Boucle des Copains demain à 8 h
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

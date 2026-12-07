@@ -1,0 +1,6 @@
+/*.ics
+  Content-Type: text/calendar; charset=utf-8
+
+/*.gpx
+  Content-Type: application/gpx+xml
+  Content-Disposition: attachment

@@ -1,0 +1,78 @@
+La Boucle des Copains — version premium TEST (3 décembre 2026, après audit)
+Site statique : ouvrir index.html via un petit serveur web (les vidéos et la 3D ne marchent pas en double-clic).
+- Faits de l'événement : config.js
+- Styles : premium.css ; scripts : app.js (compilé à partir de source-3d/main.js et world.js avec Three.js 0.170 et esbuild)
+- Recompiler : npm install three@0.170.0 esbuild && npx esbuild source-3d/main.js --bundle --minify --format=esm --outfile=app.js
+- film.mp4 : film d'ouverture (version 3 déc., 15 h 40) : montage cinéma des vraies images Pexels (Tường Chopper & Alin Serban),
+- ambiance.mp4 : extrait retravaillé de scroll-landscape.mp4.
+La version de base validée reste site-base-2026-12-03.zip.
+- film.webm : même film en WebM (plus léger, utilisé en priorité par les navigateurs compatibles).
+  ralentis, étalonnage nuit -> aube -> doré, vignettage, grain ; script : source-film/montage.py (clips sources = export V30).
+  Musique ORIGINALE synthétisée (source-film/music.py). Aucune musique Mixkit. L'ancienne version 3D reste dans source-3d/film.js.
+- Mails pré-rédigés par motif : voir MAILS dans source-3d/main.js.
+
+3 déc., 15 h 46 : choix de Romain = musique d'origine du site (Lily J / Mixkit, piste de house-landscape.mp4) sur le nouveau montage. music.py reste disponible comme alternative originale.
+
+3 déc., 15 h 55 : RETOUR AU FILM D'ORIGINE à la demande de Romain. film.mp4 = house-landscape.mp4 de la version validée (vidéo + musique Lily J / Mixkit inchangées), mêmes textes, même timing (fin à 13,2 s), même mise en page. Nouvelle transition film -> site : les textes s'effacent, l'image se fond dans le paysage 3D, puis le titre apparaît. Les montages alternatifs (source-film/montage.py, music.py) ne sont plus utilisés.
+
+3 déc., 16 h 05 : intro rendue premium (même vidéo, même son, mêmes textes et timing) : étalonnage léger, grain, vignettage, reflets lumineux, bandes cinéma, textes révélés ligne par ligne, transition fondue + zoom vers le paysage 3D. Sauvegarde de l'état précédent : site-premium-test-secours-intro-origine-2026-12-03.zip.
+
+3 déc., 16 h 15 : textes de l'intro dans la police et les couleurs du site (Barlow Condensed 900, blanc + orange #ff6a2b). Effets allégés pour la fluidité : plus de filtre sur la vidéo, ni grain animé, ni flou ; uniquement opacité et transformations. Rendu 3D préchauffé pendant le film (pas d'à-coup à la transition).
+
+3 déc., 16 h 20 : audit audio. Une seule source sonore (piste de film.mp4, aucune autre vidéo ni Web Audio). Ajouts : une seule copie du site audible à la fois (onglets / aperçu + page), copie cachée ou miniature muette, fondu de fin annulé proprement si on relance le film.
+
+3 déc., 16 h 30 : fondu sonore en courbe douce (2 à 3 s, Web Audio quand un geste l'autorise, y compris sur iPhone), bouton central « Touchez pour activer le son » si le navigateur bloque le son, transition vers la 3D en un seul mouvement de caméra vers l'avant (plus de zoom avant puis arrière).
+
+3 déc., 16 h 50 : invitation « Fais défiler » sur l'accueil (téléphone en priorité). iPhone/Android : les boutons mail ouvrent directement l'app Mail avec le message prêt ; sur iPhone, Apple Calendrier proposé en premier et ouvert en natif. HÉBERGEMENT : le fichier .ics doit être servi en « text/calendar » (fichiers .htaccess pour Apache/OVH et _headers pour Netlify inclus) pour que Calendrier s'ouvre directement sur iPhone.
+
+3 déc., 17 h 05 : dans l'aperçu Claude, Apple Calendrier passe par l'enregistrement de fichier de Claude (fichier text/calendar) au lieu d'afficher le texte brut ; les mails s'ouvrent dans l'app Mail via une fenêtre externe.
+
+3 déc., 17 h 10 : dans l'aperçu Claude, les boutons mail ouvrent toujours la fenêtre de choix (Mail, Gmail, Outlook, copier) ; ouverture directe de l'app Mail réservée au site en ligne.
+
+3 déc., 17 h 15 : sur téléphone, chaque bouton mail est un vrai lien mailto déjà rempli (ouverture directe de l'app Mail au toucher) ; si Mail ne s'ouvre pas en 2 s, un bandeau propose « Autres options » (Gmail, Outlook, copier).
+
+03/12/2026 soir — audit complet : contrastes des boutons orange renforcés, cibles tactiles du pied de page agrandies, indice « Fais défiler » mieux placé sur tablette/téléphone, heures du simulateur plus lisibles, lien Facebook remplacé par « bientôt » (pas encore de page), icône iPhone et aperçu de partage complétés. Film inchangé.
+
+03/12/2026 20 h 30 — site découpé en pages (Accueil, Le défi, Parcours, Règlement, Inscriptions, Bénévoles, Partenaires, Coulisses, Infos, Jour J, Statistiques). Nouveautés : ta course heure par heure, alerte d’ouverture, mur des futurs coureurs, trouve ton binôme, bénévoles par créneau, mur partenaires (vide), journal des coulisses, météo 7 jours (Open-Meteo, fonctionne une fois hébergé), direct et résultats en démonstration, statistiques. Données : base de l’aperçu Claude ; une fois hébergé, repli par e-mail prérempli (à brancher sur un vrai formulaire, ex. Netlify Forms). Film inchangé.
+
+03/12/2026 20 h 40 — vrai parcours : preview-model.js est généré depuis le GPX officiel (6,0 km, D+ mesuré 164 à 178 m, annoncé ≈ 170 m). Fichier la-boucle-des-copains.gpx téléchargeable (page Parcours et Règlement). Ancienne maquette : source-3d/preview-model-maquette.js. À l’hébergement, servir le .gpx en application/gpx+xml.
+
+03/12/2026 20 h 45 — règlement : chaque boucle chronométrée ; classement au nombre de boucles puis au plus petit temps cumulé (plus d’ex æquo pour la victoire).
+
+03/12/2026 20 h 55 — 3D du parcours recadrée (toute la boucle visible), carte satellite IGN (Leaflet, data.geopf.fr, sans clé ; images visibles uniquement sur le site hébergé), finisher dès la première boucle (chacun son objectif).
+
+03/12/2026 21 h 10 — D+ officiel confirmé par Romain : ≈ 130 m (affiché partout ; profil et 3D gardent les altitudes réelles du GPX).
+
+03/12/2026 21 h 30 — mails de confirmation automatiques (EmailJS, offre gratuite), prêts à activer à l’hébergement : alerte inscriptions, bénévoles (e-mail obligatoire), partenaires et questions (bouton « Envoyer le message » dans la fenêtre mail). Modèles et guide : dossier emails/ (ACTIVER-LES-MAILS.md). Inactif tant que window.EMAIL_CONFIG (config.js) est vide. Logo des mails : logo-mail.png.
+04/12/2026 — mails de confirmation automatiques ANNULÉS à la demande de Romain : le code reste présent mais inactif (EMAIL_CONFIG vide), rien n’apparaît sur le site. Bénévoles : téléphone OU e-mail, comme avant.
+04/12/2026 — formulaires branchés sur Netlify Forms (alerte + mur, bénévoles et créneaux, binôme, partenaire, question) : envoi direct depuis le site, sans l’appli Mail du visiteur. Sur Netlify : Forms > Enable form detection (une fois), redéposer le dossier, puis Forms > Form notifications > Email notification vers laboucledescopains@hotmail.com. Hors Netlify (ou si l’envoi échoue) : repli sur le mail prérempli. Dans l’aperçu Claude : base de l’artifact, inchangé.
+04/12/2026 10 h 20 — liste des bénévoles validée par Romain : 22 postes, 172 créneaux, filtrés par moment (veille, avant le départ, pendant la course, village et soirée, après).
+04/12/2026 10 h 45 — nouvelle page Programme (journée heure par heure + épreuves : défi 12 h, rando, 10 km, 21 km, boucle des mineurs, détails à venir). Menu allégé à 7 entrées ; parcours et règlement regroupés dans la page « Le défi 12 h » (les liens #parcours et #reglement fonctionnent toujours).
+04/12/2026 10 h 55 — programme calé sur celui de Romain : accueil 7 h–8 h, défi 8 h (dernier départ 19 h, fin 20 h), 10 km et 21 km ensemble à 10 h, boucle des jeunes 14 h 30 (12-17 ans, accompagnateur majeur), rando le matin (horaire à venir), remise des prix 20 h 30. Soirée et tarifs : à confirmer.
+04/12/2026 11 h — rando à 10 h avec le 10 km et le 21 km (mêmes parcours) ; mention : épreuves annexes proposées seulement si l’organisation du Défi 12 h le permet.
+04/12/2026 11 h 30 — audit : infos pratiques renvoient au Programme, nouvelle question « autres épreuves », lien Statistiques visible seulement dans l’aperçu Claude, contrastes de la page Programme.
+04/12/2026 12 h — suite audit 2 : départ/arrivée devant la Salle des Sociétés (infos, itinéraire, calendrier) ; bénévoles en postes repliés, besoin affiché hors aperçu Claude ; météo : repère du jour J ; Jour J retiré du menu (démonstration) ; simulateur + heure par heure réunis, carte défi en bouton ; coulisses : feuille de route + 3 nouvelles ; partenaires : une seule bannière ; correctif : textes du simulateur invisibles (fond clair) ; contrastes orange.
+04/12/2026 13 h 30 — pack coureur en 3D (page Inscriptions, section « Le pack ») : t-shirt et médaille à faire tourner, compris dans l’inscription, t-shirt en plus sur demande (bouton mail), mention « version de travail ». Fichiers pack-*.webp + source-3d/pack3d.js (scripts de textures dans source-3d/pack/).
+04/12/2026 14 h 30 — pack 3D refait en vrai volume : t-shirt modélisé (pack-tee.bin, torse, manches, col côtelé, plis, tissu jersey), impressions nettes (pack-print-*.webp), médaille épaisse en métal avec relief (pack-medal-*.webp + normal maps), bélière et ruban. Scripts : source-3d/pack2/.
+  (maillage livré en pack-tee.txt = binaire en base64 : base64 -w0 pack-tee.bin > pack-tee.txt)
+04/12/2026 15 h — t-shirt 3D refait façon studio (teegeo2.py : surface unique lissée, col et liserés en tubes, flotte au-dessus de son ombre) ; médaille 3D inchangée ; pack-tee-front.webp = visuel photo de secours.
+04/12/2026 15 h — t-shirt repassé en visuel photo (retournement devant/dos, relief, zoom), en attendant un vrai modèle 3D fourni par Romain ; l'essai 3D studio est rangé dans source-3d/tee3d-studio/. Médaille 3D inchangée.
+04/12 15 h 35 : t-shirt 3D refait avec le nouveau design de Romain (Apercu_Tshirt_LBDC.png) : son visuel devant/dos posé sur un volume 3D tiré de la silhouette (source-3d/pack4/prep.py). Version 1796394738-ef50.
+04/12 15 h 47 : t-shirt 3D en volume fermé (contour cousu, flancs verts + bande orange, ourlet et manches ouverts), rotation libre 360°. Maillage pack-tee-mesh.txt (prep2.py). Version 1796395619-c817.
+04/12 16 h : t-shirt 3D avec le design v2 (Tshirt_LBDC_devant_dos_v2.png, prep3.py), flancs nets, col côtelé 3D ; bloc parrain du pack avec aperçu t-shirt + médaille et lien #pack. Version 1796396480-bcd0.
+04/12 16 h 10 : parcours = une seule grande carte (MapLibre, vue satellite IGN + relief, survol au ras du tracé, Satellite/Plan IGN, bornes km, profil synchronisé, me localiser) ; ancien bloc 3D stylisé retiré ; repli carte 2D Leaflet. Version 1796397072-a6d8.
+04/12 18 h 55 : boutons en bas du règlement retirés (GPX, copier, question).
+- 07/12/2026 (version 1796650859-7974) : audit n°3. Menu à sous-rubriques (La course, Programme, Inscriptions, Bénévoles, Partenaires, FAQ), une rubrique visible à la fois (onglets), nouvelle page FAQ avec recherche, accueil à 6 portes, Infos/Météo/Coulisses regroupées dans Programme.
+- 07/12/2026 : course de 21 km annulée (retirée partout, rando sur le parcours du 10 km), encadré « Projet de règlement, version de travail » retiré.
+- 07/12/2026 : règlement (art. 6 et 11) et FAQ : aucun remboursement possible.
+- 07/12/2026 : programme adaptable (remise des prix avancée si le défi se termine plus tôt) : Programme, règlement art. 11, FAQ.
+- 07/12/2026 : encadré « programme qui vit avec la course » redessiné.
+- 07/12/2026 : coulisses, entrée « Terre de Running rejoint la boucle ».
+- 07/12/2026 : section Le pack allégée (titre centré, visuels 3D, lien discret t-shirt en plus).
+- 07/12/2026 : pack v3 (en-tête compact, t-shirt + médaille + carte surprise « d'autres cadeaux, on garde le secret »).
+- 07/12/2026 : bande orange latérale du t-shirt 3D affinée ; encart « Porte les couleurs de la boucle » (t-shirt pour coureurs et supporters, prix sur demande).
+- 07/12/2026 : page Bénévoles simplifiée (8 exemples de missions + formulaire prénom/contact/mot). Ancienne version par créneaux archivée dans /mnt/project-files/benevoles/. Netlify Forms « benevoles » : champs prenom, contact, message.
+- 07/12/2026 : site prêt pour un Google Form unique (config.js > googleForm.url + motifEntry). Tant que c'est vide, rien ne change. Guide : /mnt/project-files/google-form/guide-google-form.md
+- 07/12/2026 16 h : Google Form de Romain branché (config.js > googleForm). Tous les boutons et formulaires mènent au formulaire, motif prérempli.
+07/12 16 h 27 : lien Facebook ajouté (version 1796657248-c468).
+07/12 16 h 35 : points bloquants avant mise en ligne (mentions légales, confidentialité Google Forms, crédits, mur/binômes/Jour J masqués via config.js hide, domaine laboucledescopains.fr + image de partage légère, Umami branché, logo Terre de Running, modèles Netlify retirés). Version 1796657564-14c6.

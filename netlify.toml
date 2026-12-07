@@ -1,0 +1,17 @@
+# Site statique : aucune commande de build, on publie le dossier tel quel.
+[build]
+  publish = "."
+  command = ""
+
+# Les sources (3D, film) restent dans le dépôt mais ne sont pas servies en ligne.
+[[redirects]]
+  from = "/sources/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
