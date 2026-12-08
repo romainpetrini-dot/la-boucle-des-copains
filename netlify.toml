@@ -1,3 +1,5 @@
-# Site statique : aucune commande de build, Netlify publie le dossier dist/ tel quel.
+# Site statique : rien à fabriquer, Netlify publie le dossier dist/ tel quel.
+# La commande ci-dessous remplace celle réglée dans l'interface (npm run build).
 [build]
   publish = "dist"
+  command = "echo 'Site statique : rien a construire'"
