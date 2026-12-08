@@ -773,3 +773,10 @@ html.no-motion .pm-box{animation:none}
 .crew-cart{bottom:calc(12px + var(--nfb) + var(--safe-b))}
 .crew-cart.open{bottom:auto}
 footer{padding-bottom:calc(30px + var(--nfb) + var(--safe-b))}
+
+/* Mention « susceptible d'évoluer » (demande de Romain, 08/12) */
+.evo-note{display:flex;gap:10px;align-items:flex-start;max-width:720px;margin:18px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(231,73,14,.45);background:rgba(231,73,14,.10);font-size:14.5px;line-height:1.5;color:inherit;text-align:left}
+.evo-note.center{margin:16px auto 0}
+.evo-note svg{flex:0 0 18px;width:18px;height:18px;margin-top:2px;fill:#e7490e}
+.evo-note b{font-weight:700}
+.evo-hero{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85;letter-spacing:0;text-transform:none;font-weight:400}
