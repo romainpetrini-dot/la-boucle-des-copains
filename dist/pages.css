@@ -780,3 +780,6 @@ footer{padding-bottom:calc(30px + var(--nfb) + var(--safe-b))}
 .evo-note svg{flex:0 0 18px;width:18px;height:18px;margin-top:2px;fill:#e7490e}
 .evo-note b{font-weight:700}
 .evo-hero{display:block;margin-top:6px;font-size:12.5px;line-height:1.4;opacity:.85;letter-spacing:0;text-transform:none;font-weight:400}
+
+/* Carte : ses encarts (z-index élevés) restent dans la carte, sous le menu et les onglets */
+.sm-wrap{isolation:isolate;z-index:0}
