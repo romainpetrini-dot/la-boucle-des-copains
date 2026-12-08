@@ -177,6 +177,8 @@ tickCountdown(); setInterval(tickCountdown, 1000);
 /* ---------- Simulateur ---------- */
 const pace = $('#pace'), fat = $('#fat'), goal = $('#goal');
 function fill(r) { r.style.setProperty('--v', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+// Toutes les barres de réglage : la partie orange suit toujours le curseur (au chargement et à chaque mouvement)
+$$('input[type=range]').forEach(r => { fill(r); r.addEventListener('input', () => fill(r)); });
 function hm(mins) { const h = Math.floor(mins / 60), m = Math.round(mins % 60); return `${h} h ${String(m).padStart(2, '0')}`; }
 let plan = {};
 function compute() {
