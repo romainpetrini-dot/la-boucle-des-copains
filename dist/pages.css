@@ -766,3 +766,10 @@ html.no-motion .pm-box{animation:none}
 .plogo img{display:block;width:100%;max-width:150px;height:auto;margin:0 auto 6px;border-radius:12px}
 .plogo.is-on span{color:#4a5a4f}
 .tl-logo{float:right;width:72px;height:72px;margin:0 0 8px 14px;border-radius:14px;object-fit:cover}
+
+/* Badge « Powered by Netlify » (offre gratuite, coin bas droite) : on remonte ce qui pourrait être caché dessous. */
+:root{--nfb:64px}
+.scroll-hint,.scroll-cue,.stage-hud,.chapter,.film-bottom,.film-tap,.mail-toast{margin-bottom:var(--nfb)}
+.crew-cart{bottom:calc(12px + var(--nfb) + var(--safe-b))}
+.crew-cart.open{bottom:auto}
+footer{padding-bottom:calc(30px + var(--nfb) + var(--safe-b))}
