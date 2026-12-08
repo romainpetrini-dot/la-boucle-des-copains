@@ -8,3 +8,6 @@ Site de la course backyard **La Boucle des Copains** (Saint-Georges-d'Espéranch
 - `dist/app.js` est compilé (esbuild) à partir de `sources/source-3d/main.js` ; `sources/` n'est pas publié.
 - Si le dossier de publication est réglé dans l'interface Netlify, il doit être `dist`.
 - Le dépôt est public : c'est nécessaire pour que Netlify accepte les mises à jour faites par Claude (offre gratuite).
+
+## Mettre à jour le site
+Netlify publie la branche `claude/project-thread-dikh6q` (branche par défaut du dépôt). Pousser chaque modification sur cette branche **et** sur `main` pour les garder identiques. Chaque mise en ligne coûte 15 crédits Netlify (offre gratuite).
