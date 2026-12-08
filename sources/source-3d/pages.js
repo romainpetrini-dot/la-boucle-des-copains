@@ -263,7 +263,7 @@ function dayLab() {
     $('#labDone').setAttribute('stroke-dasharray', `${(s.run ? s.frac : 0) * 1000} 1000`);
     $('#labClock').textContent = clock(Math.min(T, 720));
     const st = T === 0 ? 'au départ' : s.st; $('#labState').textContent = st; $('#labState').dataset.st = st;
-    $('#labWhere').textContent = T === 0 ? 'Sur la ligne de départ, place du village' : s.where;
+    $('#labWhere').textContent = T === 0 ? 'Sur la ligne de départ, devant la Salle des Sociétés' : s.where;
     $('#labLoop').textContent = s.loop || 1; $('#labKm').textContent = s.km.toFixed(1).replace('.', ',');
     $('#labRest').textContent = s.rest;
     range.value = Math.round(T); range.style.setProperty('--v', (T / 720 * 100) + '%');
@@ -421,7 +421,7 @@ const JOURNAL = [
   { when: 'Décembre 2026', tag: 'Programme', title: 'Le programme de la journée se dessine', text: 'Autour du Défi 12 h, un 10 km et une rando au départ de 10 h, puis une boucle des jeunes à 14 h 30, si l’organisation du défi le permet. Départ et arrivée devant la Salle des Sociétés.' },
   { when: 'Décembre 2026', tag: 'Bénévoles', title: 'Le recrutement des bénévoles est lancé', text: 'Balisage, accueil, signaleurs, ravitaillement, buvette… Un prénom et un moyen de te joindre suffisent : on te recontacte.' },
   { when: 'Décembre 2026', tag: 'Parcours', title: 'La boucle en vue satellite et en GPX', text: 'La boucle de 6 km est à explorer en vue satellite avec le relief, et à télécharger pour aller la reconnaître.' },
-  { when: 'Décembre 2026', tag: 'Site', title: 'Le site prend vie', text: 'Film d’ouverture, village en 3D, simulateur de boucles : le site de la première édition se dévoile en version test.' },
+  { when: 'Décembre 2026', tag: 'Site', title: 'Le site est en ligne', text: 'Film d’ouverture, parcours en vue satellite, simulateur de boucles : le site de la première édition est en ligne sur laboucledescopains.fr.' },
   { when: 'Automne 2026', tag: 'Pack coureur', title: 'Le t-shirt et la médaille prennent forme', text: 'Maillot technique vert à lignes de niveau et bandes orange, logo sur le cœur, village et clocher devant, « Une boucle. Chaque heure. Jusqu’au bout. » dans le dos, et une médaille pour la première édition : la maquette est sur la table.' },
   { when: 'Automne 2026', tag: 'Commune', title: 'Premier rendez-vous en mairie', text: 'La commune accueille le projet avec enthousiasme. Deux salles sont réservées, dont la Salle des Sociétés, future base de vie des coureurs.' },
   { when: 'Automne 2026', tag: 'Parcours', title: 'La boucle est repérée', text: 'Environ 6 km, un tiers de chemins et une belle remontée vers le village : le tracé est arrêté, en attente des autorisations.' },
@@ -468,7 +468,7 @@ function weather() {
   const cache = ls.get('lbdc-wx');
   if (cache && Date.now() - cache.at < 3 * 36e5) { render(cache.d); return; }
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=45.558&longitude=5.079&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FParis&forecast_days=7';
-  const fail = () => { box.innerHTML = `<div class="wx-off">${icon('part')}<div><b>Les prévisions s’afficheront ici dès que le site sera en ligne.</b><p>Cet aperçu ne peut pas joindre le service météo. Sur le site hébergé, tu verras chaque jour les 7 prochains jours à Saint-Georges-d’Espéranche, avec le meilleur créneau pour une sortie.</p></div></div>`; };
+  const fail = () => { box.innerHTML = `<div class="wx-off">${icon('part')}<div><b>Prévisions momentanément indisponibles.</b><p>Le service météo ne répond pas pour l’instant : réessaie un peu plus tard. Tu verras ici les 7 prochains jours à Saint-Georges-d’Espéranche, avec le meilleur créneau pour une sortie.</p></div></div>`; };
   try {
     const ac = new AbortController(); setTimeout(() => ac.abort(), 8000);
     fetch(url, { signal: ac.signal }).then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (!d.daily) throw 0; ls.set('lbdc-wx', { at: Date.now(), d }); render(d); }).catch(fail);
@@ -555,10 +555,29 @@ function ranking(race) {
 function gpx() {
   const inC = !!(window.claude && typeof window.claude.use === 'function');
   const dlP = inC ? Promise.race([window.claude.use('downloads').catch(() => null), new Promise(r => setTimeout(() => r(null), 4000))]) : Promise.resolve(null);
+  // Sur téléphone : feuille de partage (Garmin Connect, Strava, Fichiers…), préparée à l'avance pour rester dans le geste du doigt
+  const mobile = /iP(hone|ad|od)|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let gpxFile = null;
+  if (!inC && mobile && navigator.canShare && typeof File === 'function') {
+    fetch('la-boucle-des-copains.gpx').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+      const f = new File([t], 'la-boucle-des-copains.gpx', { type: 'application/gpx+xml' });
+      try { if (navigator.canShare({ files: [f] })) gpxFile = f; } catch { /* rien */ }
+    }).catch(() => { });
+  }
   $$('.gpx-dl').forEach(a => a.addEventListener('click', async e => {
-    if (!inC) return;
+    const st = $('#gpxStatus');
+    if (!inC) {
+      if (gpxFile) {
+        e.preventDefault();
+        try { await navigator.share({ files: [gpxFile], title: 'La Boucle des Copains · parcours GPX' }); if (st) st.textContent = 'GPX envoyé. Choisis Garmin Connect, Strava, Coros… ou « Enregistrer dans Fichiers ».'; }
+        catch (err) { if (err && err.name === 'AbortError') return; location.href = a.getAttribute('href'); }
+        return;
+      }
+      if (st) st.textContent = mobile ? 'GPX téléchargé : retrouve-le dans tes téléchargements (sur iPhone : app Fichiers, dossier Téléchargements).' : 'GPX téléchargé : retrouve-le dans ton dossier Téléchargements, puis importe-le dans ton appli ou ta montre.';
+      return;
+    }
     e.preventDefault();
-    const d = await dlP, st = $('#gpxStatus');
+    const d = await dlP;
     if (!d) { location.href = a.getAttribute('href'); return; }
     try { const r = await fetch(a.getAttribute('href')); const txt = await r.text(); await d.save({ filename: 'la-boucle-des-copains.gpx', data: new Blob([txt], { type: 'application/gpx+xml' }) }); if (st) st.textContent = 'GPX enregistré. Importe-le dans ton appli ou ta montre.'; }
     catch { if (st) st.textContent = 'Téléchargement impossible ici : réessaie depuis le site en ligne.'; }
@@ -593,7 +612,7 @@ async function stats() {
   const draw = async () => {
     if (loaded) return; loaded = true;
     const D = await getDb();
-    if (!D) { box.innerHTML = '<p class="wall-empty">Les statistiques sont disponibles dans l’aperçu Claude pour l’organisation. Une fois le site hébergé, un outil de mesure d’audience sans cookie prendra le relais.</p>'; return; }
+    if (!D) { box.innerHTML = '<p class="wall-empty">Les statistiques de visite (sans cookie) sont consultables par l’organisation sur cloud.umami.is.</p>'; return; }
     const get = async p => { try { return rows(await D.db.collection(p).get()); } catch { return null; } };
     const [vis, al, mur, bin, ben] = await Promise.all(['visites', 'alertes', 'mur', 'binome', 'benevoles'].map(get));
     if (!vis) { box.innerHTML = '<p class="wall-empty">Cette page est réservée aux organisateurs.</p>'; return; }
