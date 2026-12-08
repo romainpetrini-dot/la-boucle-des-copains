@@ -43,7 +43,7 @@ export function satMap(motion) {
   L.marker(pts[0], { icon: L.divIcon({ className: 'sm-start', html: '<span>Départ · arrivée</span>', iconSize: [130, 30], iconAnchor: [138, 15] }), keyboard: false }).addTo(map);
   const runner = L.marker(pts[0], { icon: L.divIcon({ className: 'sm-runner', html: '<i></i>', iconSize: [22, 22] }), keyboard: false, zIndexOffset: 1000 }).addTo(map);
   const bounds = L.latLngBounds(line);
-  const fitAll = () => map.fitBounds(bounds, { padding: [24, 24] });
+  const fitAll = () => { const w = el.getBoundingClientRect(), pr = document.querySelector('#smProf'), top = pr ? pr.getBoundingClientRect().bottom - w.top + 16 : 24; map.fitBounds(bounds, { paddingTopLeft: [24, Math.max(24, Math.min(top, w.height * .4))], paddingBottomRight: [24, 24] }); };
   fitAll();
   new ResizeObserver(() => { map.invalidateSize(); if (!touched) fitAll(); }).observe(el);
   let touched = false;
@@ -59,7 +59,8 @@ export function satMap(motion) {
     const lab = $('#smPos'); if (lab) lab.textContent = `km ${(d / 1000).toFixed(1).replace('.', ',')}`;
   }
   const pf = $('#pfRange');
-  if (pf) pf.addEventListener('input', () => { stopFollow(); setPos(+pf.value / 1000, false); });
+  let quiet = false;
+  if (pf) pf.addEventListener('input', () => { if (quiet) return; stopFollow(); setPos(+pf.value / 1000, false); });
 
   // survol : le point avance, la carte suit à hauteur de rue
   const fb = $('#smFollow'); let raf = 0, following = false;
@@ -67,7 +68,7 @@ export function satMap(motion) {
   function startFollow() {
     following = true; fb.classList.add('on'); fb.setAttribute('aria-pressed', 'true'); fb.textContent = 'Arrêter';
     map.setView(at(cur), 17, { animate: false }); let last = performance.now();
-    const step = now => { if (!following) return; const dt = Math.min(.05, (now - last) / 1000); last = now; let t = cur + dt / 70; if (t >= 1) t = 0; setPos(t, true); if (pf) { pf.value = Math.round(t * 1000); pf.style.setProperty('--v', t * 100 + '%'); } raf = requestAnimationFrame(step); };
+    const step = now => { if (!following) return; const dt = Math.min(.05, (now - last) / 1000); last = now; let t = cur + dt / 70; if (t >= 1) t = 0; setPos(t, true); if (pf) { pf.value = Math.round(t * 1000); pf.style.setProperty('--v', t * 100 + '%'); quiet = true; pf.dispatchEvent(new Event('input')); quiet = false; } raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
   }
   if (fb) fb.addEventListener('click', () => following ? (stopFollow(), fitAll()) : startFollow());

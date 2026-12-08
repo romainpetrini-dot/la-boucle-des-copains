@@ -119,8 +119,15 @@ export function bigMap(ctx) {
     // vues
     const fb = $('#smFollow'), vb = $('#smView'); let tilt = true;
     let touched = false;
+    // marges laissées libres par le profil (en haut) et les boutons (en bas)
+    function pads() {
+      const w = el.getBoundingClientRect(), pr = $('#smProf'), ac = $('.sm-actions', el.parentNode);
+      const top = pr ? pr.getBoundingClientRect().bottom - w.top + 24 : 90, bot = ac ? w.bottom - ac.getBoundingClientRect().top + 30 : 110;
+      const side = w.width < 600 ? 24 : 50;
+      return { top: Math.min(top, w.height * .4), bottom: Math.min(bot, w.height * .35), left: side, right: side };
+    }
     function overview(anim = true) {
-      const flat = map.cameraForBounds(bounds, { padding: { top: 90, bottom: 110, left: 50, right: 50 } });
+      const flat = map.cameraForBounds(bounds, { padding: pads() });
       if (!flat) return;
       const cam = { center: flat.center, zoom: flat.zoom - (tilt ? .25 : 0), pitch: tilt ? 50 : 0, bearing: tilt ? -25 : 0 };
       if (anim) map.flyTo({ ...cam, duration: 1600, essential: true }); else map.jumpTo(cam);

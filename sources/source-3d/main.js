@@ -502,23 +502,27 @@ $('#copyBody').addEventListener('click', () => copyText($('#mailSubjectInput').v
 /* ---------- Profil interactif ---------- */
 const pfSvg = $('#pfSvg'), pfFig = $('#pfFig');
 function drawProfile() {
-  const W = pfFig.clientWidth, H = pfFig.clientHeight, pr = M.profile, lo = Math.min(...pr) - 8, hi = Math.max(...pr) + 8;
-  const X = i => i / (pr.length - 1) * W, Y = a => 10 + (1 - (a - lo) / (hi - lo)) * (H - 34);
+  // profil compact, posé en haut de la grande carte : bande des km en bas, courbe au-dessus
+  const W = pfFig.clientWidth, H = pfFig.clientHeight, pr = M.profile, lo = Math.min(...pr) - 4, hi = Math.max(...pr) + 4;
+  if (!W || !H) return;
+  const B = 15, base = H - B, X = i => i / (pr.length - 1) * W, Y = a => 7 + (1 - (a - lo) / (hi - lo)) * (base - 9);
   const line = pr.map((a, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(a).toFixed(1)}`).join('');
-  const kms = [0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${(k / 6 * W).toFixed(1)}" y="${H - 4}" fill="rgba(255,255,255,.6)" font-size="12" text-anchor="${k === 0 ? 'start' : k === 6 ? 'end' : 'middle'}">${k} km</text>`).join('');
-  pfSvg.innerHTML = `<defs><linearGradient id="pfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e7490e" stop-opacity=".55"/><stop offset="1" stop-color="#e7490e" stop-opacity="0"/></linearGradient></defs><path d="${line}L${W} ${H - 24}L0 ${H - 24}Z" fill="url(#pfg)"/><path d="${line}" fill="none" stroke="#ff6a2b" stroke-width="3"/>${kms}<line id="pfC" y1="0" y2="${H - 24}" stroke="#f6b81c" stroke-width="2" stroke-dasharray="4 4"/><circle id="pfD" r="7" fill="#fff" stroke="#e7490e" stroke-width="3"/>`;
+  const kms = [0, 1, 2, 3, 4, 5, 6].map(k => `<text x="${(k / 6 * W).toFixed(1)}" y="${H - 2}" fill="rgba(255,255,255,.62)" font-size="10" font-weight="700" text-anchor="${k === 0 ? 'start' : k === 6 ? 'end' : 'middle'}">${k}${k === 6 ? ' km' : ''}</text>`).join('');
+  const ticks = [1, 2, 3, 4, 5].map(k => `<line x1="${(k / 6 * W).toFixed(1)}" x2="${(k / 6 * W).toFixed(1)}" y1="4" y2="${base}" stroke="rgba(255,255,255,.08)"/>`).join('');
+  pfSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  pfSvg.innerHTML = `<defs><linearGradient id="pfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".6"/><stop offset="1" stop-color="#e7490e" stop-opacity=".05"/></linearGradient><clipPath id="pfDone"><rect id="pfDoneR" x="0" y="0" width="0" height="${H}"/></clipPath></defs>${ticks}<path d="${line}L${W} ${base}L0 ${base}Z" fill="url(#pfg)"/><path d="${line}" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#f6b81c" stroke-width="3" stroke-linejoin="round" clip-path="url(#pfDone)"/>${kms}<line id="pfC" y1="2" y2="${base}" stroke="#f6b81c" stroke-width="1.6" stroke-dasharray="3 3"/><circle id="pfD" r="6" fill="#fff" stroke="#e7490e" stroke-width="3"/>`;
   pfSvg._X = X; pfSvg._Y = Y; drawCursor();
 }
 function drawCursor() {
   if (!pfSvg._X) return; const t = +$('#pfRange').value / 1000, x = t * pfFig.clientWidth, a = M.altitude(t);
-  const c = $('#pfC'), d = $('#pfD'); c.setAttribute('x1', x); c.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', pfSvg._Y(a));
+  const c = $('#pfC'), d = $('#pfD'), r = $('#pfDoneR'); if (r) r.setAttribute('width', x); c.setAttribute('x1', x); c.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', pfSvg._Y(a));
   $('#pfKm').textContent = (t * (M.distanceKm || 6)).toFixed(1).replace('.', ',') + ' km'; $('#pfAlt').textContent = '≈ ' + Math.round(a) + ' m';
 }
 new ResizeObserver(drawProfile).observe(pfFig);
 let drag = false;
 const fromPointer = e => { const r = pfSvg.getBoundingClientRect(); $('#pfRange').value = Math.round(clamp((e.clientX - r.left) / r.width) * 1000); $('#pfRange').dispatchEvent(new Event('input')); };
 pfSvg.addEventListener('pointerdown', e => { drag = true; pfSvg.setPointerCapture(e.pointerId); fromPointer(e); });
-pfSvg.addEventListener('pointermove', e => { if (drag) fromPointer(e); }); pfSvg.addEventListener('pointerup', () => drag = false);
+pfSvg.addEventListener('pointermove', e => { if (drag) fromPointer(e); }); pfSvg.addEventListener('pointerup', () => drag = false); pfSvg.addEventListener('pointercancel', () => drag = false);
 
 /* ---------- 3D ---------- */
 const views = [];

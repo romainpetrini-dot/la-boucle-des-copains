@@ -214,20 +214,18 @@
     <div class="satmap bigmap reveal" id="carte-satellite">
       <div class="sm-wrap">
         <div id="satMap" class="sm-map" role="region" aria-label="Carte du parcours en vue satellite, avec le relief et le tracé officiel"></div>
-        <div class="ex-badge sm-badge"><strong>≈ 6 km</strong><span>≈ 130 m D+ · 1 départ par heure</span></div>
+        <div class="sm-prof" id="smProf">
+          <div class="smp-head"><p class="smp-t"><strong>≈ 6 km</strong><span>≈ 130 m D+</span><span class="smp-x">1 départ par heure</span></p><p class="smp-now"><span id="pfKm">0,0 km</span> · <span id="pfAlt">≈ 401 m</span></p></div>
+          <div class="pf-fig" id="pfFig"><svg id="pfSvg" role="img" aria-label="Profil de la boucle d’après le GPX officiel : départ du village vers 398 m, descente vers 350 m, remontée intermédiaire, point bas vers 302 m au kilomètre 3,7, puis longue remontée vers le village. Glisse le doigt sur le profil pour suivre la position sur la carte."></svg></div>
+          <label class="sr"><span>Position sur la boucle</span><input id="pfRange" type="range" min="0" max="1000" value="0"></label>
+        </div>
         <div class="sm-tools sm-layers" role="group" aria-label="Fond de carte"><button type="button" class="on" data-layer="sat" aria-pressed="true">Satellite</button><button type="button" data-layer="plan" aria-pressed="false">Plan IGN</button></div>
-        <span class="sm-pos" id="smPos">km 0,0</span>
         <button type="button" class="sm-touch" id="smTouch" hidden>Toucher pour explorer la carte</button>
         <div class="sm-off" id="smNote" hidden><b>Images satellite momentanément indisponibles.</b><span>Le tracé, les kilomètres et le survol restent exacts. Réessaie un peu plus tard pour la vue satellite.</span></div>
         <div class="sm-actions"><button type="button" class="btn btn-orange sm" id="smFollow" aria-pressed="false">Survoler la boucle</button><button type="button" class="btn btn-ghost light sm" id="smView" aria-pressed="false">Vue du dessus</button><button type="button" class="btn btn-ghost light sm" id="smFit">Toute la boucle</button><button type="button" class="btn btn-ghost light sm" id="smLocate">Me localiser</button></div>
       </div>
       <p class="fine" id="smStatus" role="status"></p>
-    </div>
-    <div class="profile">
-      <div class="pf-head"><h3>Le relief en un regard</h3><p><span id="pfKm">0,0 km</span> · <span id="pfAlt">≈ 401 m</span></p></div>
-      <div class="pf-fig" id="pfFig"><svg id="pfSvg" role="img" aria-label="Profil de la boucle d’après le GPX officiel : départ du village vers 398 m, descente vers 350 m, remontée intermédiaire, point bas vers 302 m au kilomètre 3,7, puis longue remontée vers le village."></svg></div>
-      <label class="ctl"><span class="sr">Position sur la boucle</span><input id="pfRange" type="range" min="0" max="1000" value="0"></label>
-      <p class="fine">Profil issu du tracé GPX officiel. Altitudes indicatives, lissées.</p>
+      <p class="fine sm-src">Glisse le doigt sur le profil en haut de la carte : le point suit le tracé. Profil issu du tracé GPX officiel, altitudes indicatives, lissées.</p>
     </div>
     <div class="route-facts reveal">
       <div class="rf-grid">
