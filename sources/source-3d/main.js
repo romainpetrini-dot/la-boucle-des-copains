@@ -513,10 +513,13 @@ function drawProfile() {
   pfSvg.innerHTML = `<defs><linearGradient id="pfg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".6"/><stop offset="1" stop-color="#e7490e" stop-opacity=".05"/></linearGradient><clipPath id="pfDone"><rect id="pfDoneR" x="0" y="0" width="0" height="${H}"/></clipPath></defs>${ticks}<path d="${line}L${W} ${base}L0 ${base}Z" fill="url(#pfg)"/><path d="${line}" fill="none" stroke="#ff6a2b" stroke-width="2.4" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#f6b81c" stroke-width="3" stroke-linejoin="round" clip-path="url(#pfDone)"/>${kms}<line id="pfC" y1="2" y2="${base}" stroke="#f6b81c" stroke-width="1.6" stroke-dasharray="3 3"/><circle id="pfD" r="6" fill="#fff" stroke="#e7490e" stroke-width="3"/>`;
   pfSvg._X = X; pfSvg._Y = Y; drawCursor();
 }
+// D+ cumulé réalisé, d'après le profil, ramené au D+ officiel (≈ 130 m à l'arrivée)
+const dpCum = (() => { const pr = M.profile, c = [0]; for (let i = 1; i < pr.length; i++) c.push(c[i - 1] + Math.max(0, pr[i] - pr[i - 1])); const k = (M.dplus || 130) / (c[c.length - 1] || 1); return c.map(v => v * k); })();
+const dplusAt = t => { const f = Math.max(0, Math.min(1, t)) * (dpCum.length - 1), i = Math.floor(f); return dpCum[i] + ((dpCum[i + 1] ?? dpCum[i]) - dpCum[i]) * (f - i); };
 function drawCursor() {
   if (!pfSvg._X) return; const t = +$('#pfRange').value / 1000, x = t * pfFig.clientWidth, a = M.altitude(t);
   const c = $('#pfC'), d = $('#pfD'), r = $('#pfDoneR'); if (r) r.setAttribute('width', x); c.setAttribute('x1', x); c.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', pfSvg._Y(a));
-  $('#pfKm').textContent = (t * (M.distanceKm || 6)).toFixed(1).replace('.', ',') + ' km'; $('#pfAlt').textContent = '≈ ' + Math.round(a) + ' m';
+  $('#pfKm').textContent = (t * (M.distanceKm || 6)).toFixed(1).replace('.', ',') + ' km'; $('#pfAlt').textContent = '+' + Math.round(dplusAt(t)) + ' m D+'; $('#pfAlt').title = 'Altitude ≈ ' + Math.round(a) + ' m';
 }
 new ResizeObserver(drawProfile).observe(pfFig);
 let drag = false;
