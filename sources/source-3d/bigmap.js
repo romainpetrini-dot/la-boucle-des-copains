@@ -101,7 +101,10 @@ export function bigMap(ctx) {
     // repères : bornes km, départ, coureur
     const mk = (html, cls, lngLat, opts = {}) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return new ml.Marker({ element: d, ...opts }).setLngLat(lngLat).addTo(map); };
     for (let k = 1; k < Math.floor(total / 1000) + (total % 1000 > 200 ? 1 : 0); k++) mk(`<span>${k}</span>`, 'sm-km', ll(at(k * 1000 / total))).getElement().title = `Kilomètre ${k}`;
-    [.08, .3, .55, .8].forEach(t => mk('<i></i>', 'sm-arrow', ll(at(t)), { rotation: bearing(at(t), at(t + .004)) - 90, rotationAlignment: 'map', pitchAlignment: 'map' }));
+    // flèches de sens de course : l'icône pointe vers le haut (nord), on la tourne du cap du tracé (mesuré sur ± 30 m).
+    // Placées hors du tronçon commun départ/arrivée (parcouru dans les deux sens).
+    const dd = 30 / total;
+    [.25, .42, .58, .75].forEach(t => mk('<i></i>', 'sm-arrow', ll(at(t)), { rotation: bearing(at(t - dd), at(t + dd)), rotationAlignment: 'map', pitchAlignment: 'map' }));
     mk('<span>Départ · arrivée</span>', 'sm-start', ll(pts[0]), { anchor: 'right', offset: [-14, 0] });
     const runner = mk('<i></i>', 'sm-runner', ll(pts[0]));
 
