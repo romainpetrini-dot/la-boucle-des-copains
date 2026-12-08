@@ -40,7 +40,7 @@ export function satMap(motion) {
     const a = at(t - 30 / total), b = at(t + 30 / total), ang = Math.atan2((b[1] - a[1]) * Math.cos(rad(a[0])), b[0] - a[0]) * 180 / Math.PI;
     L.marker(at(t), { icon: L.divIcon({ className: 'sm-arrow', html: `<i style="transform:rotate(${ang}deg)"></i>`, iconSize: [22, 22] }), keyboard: false, interactive: false }).addTo(map);
   });
-  L.marker(pts[0], { icon: L.divIcon({ className: 'sm-start', html: '<span>Départ · arrivée</span>', iconSize: [130, 30], iconAnchor: [138, 15] }), keyboard: false }).addTo(map);
+  L.marker(pts[0], { icon: L.divIcon({ className: 'sm-start', html: '<span>Départ · arrivée</span>', iconSize: [130, 30], iconAnchor: [65, 46] }), keyboard: false }).addTo(map);
   const runner = L.marker(pts[0], { icon: L.divIcon({ className: 'sm-runner', html: '<i></i>', iconSize: [22, 22] }), keyboard: false, zIndexOffset: 1000 }).addTo(map);
   const bounds = L.latLngBounds(line);
   const fitAll = () => { const w = el.getBoundingClientRect(), pr = document.querySelector('#smProf'), top = pr ? pr.getBoundingClientRect().bottom - w.top + 16 : 24; map.fitBounds(bounds, { paddingTopLeft: [24, Math.max(24, Math.min(top, w.height * .4))], paddingBottomRight: [24, 24] }); };

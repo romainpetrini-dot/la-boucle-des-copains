@@ -99,13 +99,25 @@ export function bigMap(ctx) {
     });
 
     // repères : bornes km, départ, coureur
-    const mk = (html, cls, lngLat, opts = {}) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return new ml.Marker({ element: d, ...opts }).setLngLat(lngLat).addTo(map); };
+    const marks = [];
+    const mk = (html, cls, lngLat, opts = {}) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; const m = new ml.Marker({ element: d, ...opts }).setLngLat(lngLat).addTo(map); marks.push(m); return m; };
+    // Les repères HTML ne suivent pas tout seuls le relief quand ses tuiles arrivent après coup (iPhone) :
+    // on les recale à chaque arrivée de relief et quand la carte se pose, sinon ils restent décalés jusqu'au premier toucher.
+    let reRaf = 0;
+    const refresh = () => { if (reRaf) return; reRaf = requestAnimationFrame(() => { reRaf = 0; try { map.triggerRepaint(); } catch (e) { /* rien */ } marks.forEach(m => { try { m.setLngLat(m.getLngLat()); } catch (e) { /* rien */ } }); }); };
+    // l'image du relief n'est pas toujours redessinée quand ses tuiles arrivent : on force un nouveau rendu à quelques reprises
+    map.once('load', () => [600, 1500, 3000, 6000, 10000].forEach(ms => setTimeout(refresh, ms)));
+    map.on('sourcedata', e => { if (e.sourceId === 'dem' || e.sourceId === 'sat' || e.sourceId === 'plan') refresh(); });
+    map.on('terrain', refresh); map.on('idle', refresh); map.on('resize', refresh);
+    // et à chaque image dessinée (une dizaine de repères : coût négligeable), pour qu'ils collent toujours au tracé
+    map.on('render', () => marks.forEach(m => { try { m.setLngLat(m.getLngLat()); } catch (e) { /* rien */ } }));
     for (let k = 1; k < Math.floor(total / 1000) + (total % 1000 > 200 ? 1 : 0); k++) mk(`<span>${k}</span>`, 'sm-km', ll(at(k * 1000 / total))).getElement().title = `Kilomètre ${k}`;
     // flèches de sens de course : l'icône pointe vers le haut (nord), on la tourne du cap du tracé (mesuré sur ± 30 m).
     // Placées hors du tronçon commun départ/arrivée (parcouru dans les deux sens).
     const dd = 30 / total;
     [.25, .42, .58, .75].forEach(t => mk('<i></i>', 'sm-arrow', ll(at(t)), { rotation: bearing(at(t - dd), at(t + dd)), rotationAlignment: 'map', pitchAlignment: 'map' }));
-    mk('<span>Départ · arrivée</span>', 'sm-start', ll(pts[0]), { anchor: 'right', offset: [-14, 0] });
+    // étiquette posée au-dessus du point de départ (rien du tracé n'est au nord du départ) : elle ne cache plus le parcours
+    mk('<span>Départ · arrivée</span>', 'sm-start', ll(pts[0]), { anchor: 'bottom', offset: [0, -16] });
     const runner = mk('<i></i>', 'sm-runner', ll(pts[0]));
 
     // position (synchronisée avec le profil)
@@ -127,7 +139,7 @@ export function bigMap(ctx) {
       const w = el.getBoundingClientRect(), pr = $('#smProf'), ac = $('.sm-actions', el.parentNode);
       const top = pr ? pr.getBoundingClientRect().bottom - w.top + 24 : 90, bot = ac ? w.bottom - ac.getBoundingClientRect().top + 30 : 110;
       const side = w.width < 600 ? 24 : 50;
-      return { top: Math.min(top, w.height * .4), bottom: Math.min(bot, w.height * .35), left: side, right: side };
+      return { top: Math.min(top, w.height * .4), bottom: Math.min(bot, w.height * .35), left: side, right: side + 70 };   // à droite : place pour l'étiquette « Départ · arrivée »
     }
     function overview(anim = true) {
       const flat = map.cameraForBounds(bounds, { padding: pads() });
