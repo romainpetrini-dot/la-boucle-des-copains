@@ -798,3 +798,15 @@ footer{padding-bottom:calc(30px + var(--nfb) + var(--safe-b))}
 .wx-days li>.wt b{font-size:30px}
 .wx-days li>em{top:-11px;left:auto;right:14px;transform:none}
 }
+
+/* Accroche d'accueil très visible (demande de Romain, 08/12) */
+.hero-claim{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 18px 9px 12px;border-radius:999px;background:linear-gradient(100deg,#f6b81c,#ff8a1f 55%,#e7490e);color:#1a1205;box-shadow:0 10px 30px rgba(231,73,14,.45),inset 0 1px 0 rgba(255,255,255,.5);position:relative;overflow:hidden;max-width:100%}
+.hero-claim b{font:900 clamp(18px,2.4vw,28px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.hero-claim .hc-star{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1a1205;color:#f6b81c;font-size:16px;flex:none}
+.hero-claim::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:hcShine 4.5s ease-in-out 1.2s infinite}
+@keyframes hcShine{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.hero-claim::after{animation:none;display:none}}
+html.no-motion .hero-claim::after{display:none}
+.hero-claim{width:fit-content;justify-self:start;align-self:flex-start;margin-bottom:12px}
+@media(max-width:560px){.hero-claim{gap:8px;padding:7px 14px 7px 8px;margin:10px 0 10px}.hero-claim b{font-size:16px}.hero-claim .hc-star{width:24px;height:24px;font-size:13px}}
+.hero-claim sup{font-size:.6em;vertical-align:.55em;margin-left:1px;text-transform:lowercase}
