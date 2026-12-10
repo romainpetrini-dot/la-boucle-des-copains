@@ -426,7 +426,7 @@ const JOURNAL = [
   { when: 'Automne 2026', tag: 'Commune', title: 'Premier rendez-vous en mairie', text: 'La commune accueille le projet avec enthousiasme. Deux salles sont réservées, dont la Salle des Sociétés, future base de vie des coureurs.' },
   { when: 'Automne 2026', tag: 'Parcours', title: 'La boucle est repérée', text: 'Environ 6 km, un tiers de chemins et une belle remontée vers le village : le tracé est arrêté, en attente des autorisations.' },
   { when: 'Automne 2026', tag: 'Équipe', title: 'Les copains se répartissent les rôles', text: 'Parcours et sécurité, logistique, chrono, buvette, communication, festivités : les pôles se dessinent.' },
-  { when: '2026', tag: 'Association', title: 'Le Coin des Copains se construit', text: 'Les statuts de l’association qui porte la course sont rédigés, la déclaration est en cours.' },
+  { when: '2026', tag: 'Association', title: 'Le Coin Des Copains 38 se construit', text: 'Les statuts de l’association qui porte la course sont rédigés, la déclaration est en cours.' },
   { when: 'Au commencement', tag: 'L’idée', title: 'Une boucle, chaque heure', text: 'Un défi inspiré de la backyard, au cœur du village, où chacun vient chercher sa limite entre copains.' }
 ];
 const ROADMAP = [['Ouverture des inscriptions', 'Date annoncée bientôt'], ['Le parcours du 10 km', 'Si l’organisation du défi le permet'], ['Le recrutement des bénévoles', 'Briefing de chaque poste avant la course'], ['Le pack coureur', 'T-shirt et médaille de la première édition'], ['Samedi 15 mai 2027', 'Premier départ à 8 h']];
