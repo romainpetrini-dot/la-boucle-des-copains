@@ -418,7 +418,7 @@ function partnersWall() {
 /* ---------- Coulisses : journal de bord ---------- */
 const JOURNAL = [
   { when: 'Décembre 2026', tag: 'Partenaire', title: 'Terre de Running rejoint la boucle', text: 'Le magasin Terre de Running de Bourgoin-Jallieu devient partenaire de la première édition. Merci pour votre confiance !', img: 'partner-terre-de-running.webp' },
-  { when: 'Décembre 2026', tag: 'Programme', title: 'Le programme de la journée se dessine', text: 'Autour du Défi 12 h, un 10 km et une rando au départ de 10 h, puis une boucle des jeunes à 14 h 30, si l’organisation du défi le permet. Départ et arrivée devant la Salle des Sociétés.' },
+  { when: 'Décembre 2026', tag: 'Programme', title: 'Le programme de la journée se dessine', text: 'Autour du Défi 12 h, une rando au départ de 10 h, puis une boucle des jeunes à 14 h 30, si l’organisation du défi le permet. Départ et arrivée devant la Salle des Sociétés.' },
   { when: 'Décembre 2026', tag: 'Bénévoles', title: 'Le recrutement des bénévoles est lancé', text: 'Balisage, accueil, signaleurs, ravitaillement, buvette… Un prénom et un moyen de te joindre suffisent : on te recontacte.' },
   { when: 'Décembre 2026', tag: 'Parcours', title: 'La boucle en vue satellite et en GPX', text: 'La boucle de 6 km est à explorer en vue satellite avec le relief, et à télécharger pour aller la reconnaître.' },
   { when: 'Décembre 2026', tag: 'Site', title: 'Le site est en ligne', text: 'Film d’ouverture, parcours en vue satellite, simulateur de boucles : le site de la première édition est en ligne sur laboucledescopains.fr.' },
@@ -429,7 +429,7 @@ const JOURNAL = [
   { when: '2026', tag: 'Association', title: 'Le Coin Des Copains 38 se construit', text: 'Les statuts de l’association qui porte la course sont rédigés, la déclaration est en cours.' },
   { when: 'Au commencement', tag: 'L’idée', title: 'Une boucle, chaque heure', text: 'Un défi inspiré de la backyard, au cœur du village, où chacun vient chercher sa limite entre copains.' }
 ];
-const ROADMAP = [['Ouverture des inscriptions', 'Date annoncée bientôt'], ['Le parcours du 10 km', 'Si l’organisation du défi le permet'], ['Le recrutement des bénévoles', 'Briefing de chaque poste avant la course'], ['Le pack coureur', 'T-shirt et médaille de la première édition'], ['Samedi 15 mai 2027', 'Premier départ à 8 h']];
+const ROADMAP = [['Ouverture des inscriptions', 'Date annoncée bientôt'], ['Le parcours de la rando', 'Si l’organisation du défi le permet'], ['Le recrutement des bénévoles', 'Briefing de chaque poste avant la course'], ['Le pack coureur', 'T-shirt et médaille de la première édition'], ['Samedi 15 mai 2027', 'Premier départ à 8 h']];
 function journal() {
   const tl = $('#timeline'); if (!tl) return;
   tl.innerHTML = JOURNAL.map((j, i) => `<li class="reveal"><span class="tl-dot" aria-hidden="true"></span><div class="tl-card${i === 0 ? ' latest' : ''}"><div class="tl-meta"><time>${j.when}</time><span class="tag">${j.tag}</span>${i === 0 ? '<span class="new">Nouveau</span>' : ''}</div>${j.img ? `<img class="tl-logo" src="${j.img}" alt="" loading="lazy" decoding="async">` : ''}<h3>${j.title}</h3><p>${j.text}</p></div></li>`).join('');

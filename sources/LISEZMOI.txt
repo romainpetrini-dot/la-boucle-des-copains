@@ -76,3 +76,4 @@ La version de base validée reste site-base-2026-12-03.zip.
 - 07/12/2026 16 h : Google Form de Romain branché (config.js > googleForm). Tous les boutons et formulaires mènent au formulaire, motif prérempli.
 07/12 16 h 27 : lien Facebook ajouté (version 1796657248-c468).
 07/12 16 h 35 : points bloquants avant mise en ligne (mentions légales, confidentialité Google Forms, crédits, mur/binômes/Jour J masqués via config.js hide, domaine laboucledescopains.fr + image de partage légère, Umami branché, logo Terre de Running, modèles Netlify retirés). Version 1796657564-14c6.
+26/12/2026 : 10 km annulé, retiré partout (menu, accueil, programme, épreuves, FAQ, coulisses). La rando a son propre parcours (environ 5 km, départ 10 h).
